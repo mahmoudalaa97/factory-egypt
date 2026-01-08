@@ -647,8 +647,8 @@ pnpm test
 ```env
 # .env.example
 
-# Database (DigitalOcean Managed PostgreSQL)
-DATABASE_URL="postgresql://user:password@db-cluster.ondigitalocean.com:25060/factory_egypt?sslmode=require"
+# Database (Self-hosted PostgreSQL on VPS)
+DATABASE_URL="postgresql://factory_user:your-secure-password@localhost:5432/factory_egypt"
 
 # JWT
 JWT_SECRET="your-secret-key"
@@ -669,55 +669,63 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID="G-XXXXXXXXXX"
 RECAPTCHA_SECRET_KEY="your-recaptcha-secret"
 NEXT_PUBLIC_RECAPTCHA_SITE_KEY="your-recaptcha-site-key"
 
-# DigitalOcean Spaces (S3-compatible storage)
-DO_SPACES_ENDPOINT="https://nyc3.digitaloceanspaces.com"
-DO_SPACES_KEY="your-spaces-key"
-DO_SPACES_SECRET="your-spaces-secret"
-DO_SPACES_BUCKET="factory-egypt-media"
-DO_SPACES_CDN_URL="https://factory-egypt-media.nyc3.cdn.digitaloceanspaces.com"
-
-# File Upload
+# File Upload (Local Storage)
+UPLOAD_DIR="/var/www/factory-egypt/uploads"
 MAX_FILE_SIZE="10485760"
+STATIC_URL="https://factoryegypt.com/uploads"
+
+# PM2 / Node Environment
+NODE_ENV="production"
+PORT_WEB=3000
+PORT_ADMIN=3002
+PORT_API=3001
 ```
 
 ---
 
 ## Port Assignments
 
-| Application | Development Port | Production URL |
-|------------|------------------|----------------|
-| Web (Public) | 3000 | factoryegypt.com |
-| API (NestJS) | 3001 | api.factoryegypt.com |
-| Admin Dashboard | 3002 | admin.factoryegypt.com |
-| PostgreSQL | 5432 | Managed by DigitalOcean |
+| Application | Development Port | Production Port | Domain |
+|------------|------------------|-----------------|--------|
+| Web (Public) | 3000 | 3000 | factoryegypt.com |
+| API (NestJS) | 3001 | 3001 | api.factoryegypt.com |
+| Admin Dashboard | 3002 | 3002 | admin.factoryegypt.com |
+| PostgreSQL | 5432 | 5432 | localhost (internal) |
+| Nginx | - | 80/443 | Reverse proxy |
 
 ---
 
-## DigitalOcean Deployment Architecture
+## Hostinger VPS Deployment Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     DigitalOcean Infrastructure                 │
+│                     Hostinger VPS Server                        │
+│              (Ubuntu 22.04 LTS - Recommended 2GB+ RAM)          │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
-│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────┐  │
-│  │   App Platform   │  │   App Platform   │  │ App Platform │  │
-│  │   (Next.js Web)  │  │  (Next.js Admin) │  │  (NestJS API)│  │
-│  │                  │  │                  │  │              │  │
-│  │ factoryegypt.com │  │ admin.factory... │  │ api.factory..│  │
-│  └────────┬─────────┘  └────────┬─────────┘  └──────┬───────┘  │
-│           │                     │                    │          │
-│           └─────────────────────┼────────────────────┘          │
-│                                 │                               │
-│                    ┌────────────▼────────────┐                  │
-│                    │  Managed PostgreSQL     │                  │
-│                    │  (Database Cluster)     │                  │
-│                    └─────────────────────────┘                  │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │                      Nginx (Port 80/443)                 │   │
+│  │              Reverse Proxy + SSL Termination             │   │
+│  │                   + Static File Serving                  │   │
+│  └────────┬─────────────────┬─────────────────┬────────────┘   │
+│           │                 │                 │                 │
+│           ▼                 ▼                 ▼                 │
+│  ┌────────────────┐ ┌────────────────┐ ┌────────────────┐      │
+│  │   PM2 Process  │ │   PM2 Process  │ │   PM2 Process  │      │
+│  │   Next.js Web  │ │ Next.js Admin  │ │  NestJS API    │      │
+│  │   (Port 3000)  │ │  (Port 3002)   │ │  (Port 3001)   │      │
+│  └────────────────┘ └────────────────┘ └────────┬───────┘      │
+│                                                  │               │
+│                              ┌───────────────────▼─────────┐    │
+│                              │   PostgreSQL (Port 5432)    │    │
+│                              │   (Local Database)          │    │
+│                              └─────────────────────────────┘    │
 │                                                                 │
-│                    ┌─────────────────────────┐                  │
-│                    │   DigitalOcean Spaces   │                  │
-│                    │   (Media Storage + CDN) │                  │
-│                    └─────────────────────────┘                  │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │                    Local File Storage                    │   │
+│  │              /var/www/factory-egypt/uploads              │   │
+│  │              (Served via Nginx static files)             │   │
+│  └─────────────────────────────────────────────────────────┘   │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 
@@ -726,17 +734,233 @@ External Services:
   • Google Analytics (visitor tracking)
   • Google reCAPTCHA (spam protection)
   • SendGrid (transactional emails)
+  • Let's Encrypt (SSL certificates via Certbot)
 ```
 
-### Estimated DigitalOcean Costs (Monthly)
+---
+
+## PM2 Ecosystem Configuration
+
+```javascript
+// ecosystem.config.js
+module.exports = {
+  apps: [
+    {
+      name: 'factory-web',
+      cwd: './apps/web',
+      script: 'node_modules/next/dist/bin/next',
+      args: 'start',
+      env: {
+        PORT: 3000,
+        NODE_ENV: 'production'
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '500M'
+    },
+    {
+      name: 'factory-admin',
+      cwd: './apps/admin',
+      script: 'node_modules/next/dist/bin/next',
+      args: 'start',
+      env: {
+        PORT: 3002,
+        NODE_ENV: 'production'
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '500M'
+    },
+    {
+      name: 'factory-api',
+      cwd: './apps/api',
+      script: 'dist/main.js',
+      env: {
+        PORT: 3001,
+        NODE_ENV: 'production'
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '500M'
+    }
+  ]
+};
+```
+
+---
+
+## Nginx Configuration
+
+```nginx
+# /etc/nginx/sites-available/factoryegypt.com
+
+# Main website
+server {
+    listen 80;
+    listen 443 ssl http2;
+    server_name factoryegypt.com www.factoryegypt.com;
+    
+    ssl_certificate /etc/letsencrypt/live/factoryegypt.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/factoryegypt.com/privkey.pem;
+    
+    # Static uploads
+    location /uploads {
+        alias /var/www/factory-egypt/uploads;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+    
+    # Next.js app
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# Admin dashboard
+server {
+    listen 80;
+    listen 443 ssl http2;
+    server_name admin.factoryegypt.com;
+    
+    ssl_certificate /etc/letsencrypt/live/factoryegypt.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/factoryegypt.com/privkey.pem;
+    
+    location / {
+        proxy_pass http://localhost:3002;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# API
+server {
+    listen 80;
+    listen 443 ssl http2;
+    server_name api.factoryegypt.com;
+    
+    ssl_certificate /etc/letsencrypt/live/factoryegypt.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/factoryegypt.com/privkey.pem;
+    
+    client_max_body_size 10M;
+    
+    location / {
+        proxy_pass http://localhost:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
+---
+
+## VPS Server Setup Commands
+
+```bash
+# 1. Update system
+sudo apt update && sudo apt upgrade -y
+
+# 2. Install Node.js 20 LTS
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# 3. Install PM2 globally
+sudo npm install -g pm2
+
+# 4. Install PostgreSQL
+sudo apt install -y postgresql postgresql-contrib
+
+# 5. Install Nginx
+sudo apt install -y nginx
+
+# 6. Install Certbot for SSL
+sudo apt install -y certbot python3-certbot-nginx
+
+# 7. Install pnpm
+npm install -g pnpm
+
+# 8. Create app directory
+sudo mkdir -p /var/www/factory-egypt
+sudo chown -R $USER:$USER /var/www/factory-egypt
+
+# 9. Setup PostgreSQL database
+sudo -u postgres psql -c "CREATE USER factory_user WITH PASSWORD 'your-secure-password';"
+sudo -u postgres psql -c "CREATE DATABASE factory_egypt OWNER factory_user;"
+
+# 10. SSL Certificate
+sudo certbot --nginx -d factoryegypt.com -d www.factoryegypt.com -d admin.factoryegypt.com -d api.factoryegypt.com
+
+# 11. PM2 startup script (run on boot)
+pm2 startup
+pm2 save
+```
+
+---
+
+## Deployment Script
+
+```bash
+#!/bin/bash
+# deploy.sh - Run on VPS or via GitHub Actions SSH
+
+cd /var/www/factory-egypt
+
+# Pull latest changes
+git pull origin main
+
+# Install dependencies
+pnpm install
+
+# Generate Prisma client
+pnpm db:generate
+
+# Run migrations
+pnpm db:migrate
+
+# Build all apps
+pnpm build
+
+# Restart PM2 processes (zero-downtime)
+pm2 reload ecosystem.config.js
+
+echo "Deployment complete!"
+```
+
+---
+
+## Estimated Hostinger VPS Costs (Monthly)
 
 | Service | Tier | Estimated Cost |
 |---------|------|----------------|
-| App Platform (Web) | Basic | $5-12 |
-| App Platform (Admin) | Basic | $5-12 |
-| App Platform (API) | Basic | $5-12 |
-| Managed PostgreSQL | Basic (1GB) | $15 |
-| Spaces (Storage) | 250GB + CDN | $5 |
-| **Total** | | **~$35-50/month** |
+| Hostinger VPS | KVM 2 (2GB RAM, 2 vCPU, 80GB SSD) | ~$8-12 |
+| Domain (if needed) | .com | ~$10/year |
+| **Total** | | **~$8-12/month** |
 
-*Note: Costs may vary based on traffic and storage usage*
+*Note: Significantly more cost-effective than managed platforms. Requires server management knowledge.*
+
+---
+
+## Recommended VPS Specifications
+
+| Resource | Minimum | Recommended |
+|----------|---------|-------------|
+| RAM | 2GB | 4GB |
+| vCPU | 2 cores | 4 cores |
+| Storage | 40GB SSD | 80GB SSD |
+| Bandwidth | 2TB | 4TB |
+| OS | Ubuntu 22.04 LTS | Ubuntu 22.04 LTS |

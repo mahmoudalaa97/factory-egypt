@@ -322,11 +322,11 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 
 ### Infrastructure & Hosting
 
-**Platform**: DigitalOcean
-- App Platform for Next.js applications (web + admin)
-- Droplet or App Platform for NestJS API
-- Managed PostgreSQL database
-- Spaces for media/file storage (S3-compatible)
+**Platform**: Hostinger VPS
+- Single VPS server hosting all applications
+- PM2 process manager for Node.js applications
+- PostgreSQL database (self-hosted on VPS)
+- Local file storage with Nginx serving static files
 
 **Third-Party Services**:
 - Google Maps API (embedded location map)
@@ -335,9 +335,10 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 - SendGrid/Resend (transactional emails)
 
 **Deployment**:
-- Docker containerization
-- CI/CD via GitHub Actions
-- SSL via Let's Encrypt (auto-managed)
+- PM2 for process management and zero-downtime deployments
+- Nginx as reverse proxy and static file server
+- CI/CD via GitHub Actions (SSH deployment)
+- SSL via Let's Encrypt (Certbot)
 
 ---
 
@@ -462,7 +463,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 
 1. Factory Egypt will provide high-resolution images for services and projects
 2. Content will primarily be in English with potential Arabic support in future phases
-3. DigitalOcean hosting with managed PostgreSQL database
+3. **Hostinger VPS** hosting with self-managed PostgreSQL database
 4. **Domain already acquired** by Factory Egypt
 5. Email service (SendGrid/Resend) for notifications and password recovery
 6. Initial content migration will be performed during implementation
@@ -470,6 +471,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 8. Standard business hours apply for support expectations
 9. Google Maps API key will be provided or acquired
 10. Brand assets (logo, colors) available from existing company materials
+11. VPS has sufficient resources (minimum 2GB RAM, 2 vCPU recommended)
 
 ---
 
@@ -514,9 +516,12 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 ## Dependencies
 
 - Domain DNS configuration (domain already owned)
-- SSL certificate provisioning (auto via Let's Encrypt)
+- SSL certificate provisioning (Certbot/Let's Encrypt)
 - Email service setup (SendGrid/Resend)
-- DigitalOcean account and infrastructure provisioning
+- Hostinger VPS provisioning and initial server setup
+- PM2 and Node.js installation on VPS
+- Nginx configuration as reverse proxy
+- PostgreSQL installation and configuration
 - Google Maps API key
 - Google Analytics property setup
 - High-quality images and content from Factory Egypt
@@ -547,7 +552,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 
 None - All requirements clarified and confirmed:
 - ✅ Design: Brand-aligned using existing Factory Egypt materials
-- ✅ Hosting: DigitalOcean (App Platform + Managed PostgreSQL)
+- ✅ Hosting: **Hostinger VPS with PM2** (self-managed)
 - ✅ Maps: Google Maps embed
 - ✅ Domain: Already owned by client
 - ✅ Admin: admin@admin.com (Super Admin)

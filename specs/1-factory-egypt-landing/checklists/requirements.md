@@ -41,7 +41,7 @@ All clarifications resolved on January 8, 2026:
 | Question | Decision | Impact |
 |----------|----------|--------|
 | Visual Design | Brand-aligned (Option D) | Use existing Factory Egypt brand materials |
-| Hosting Platform | DigitalOcean (Option B) | App Platform + Managed PostgreSQL |
+| Hosting Platform | **Hostinger VPS + PM2** | Self-managed, cost-effective (~$8-12/mo) |
 | Battery Catalog | Category overview (Option B) | General specs with PDF download |
 | Map Provider | Google Maps | Embedded on Contact page |
 | Domain Status | Already owned | DNS configuration only |
@@ -64,6 +64,7 @@ All clarifications resolved on January 8, 2026:
 
 - ✅ Specification is **COMPLETE** and ready for `/speckit.plan` phase
 - MVP scope clearly defined with Phase 2 enhancements listed
-- Infrastructure decisions documented (DigitalOcean)
+- Infrastructure decisions documented (Hostinger VPS + PM2)
 - Third-party service dependencies identified (Google Maps, Analytics, reCAPTCHA, SendGrid)
-- Estimated hosting costs included in app structure (~$35-50/month)
+- Estimated hosting costs: **~$8-12/month** (Hostinger VPS)
+- Server setup documentation included (Nginx, PM2, PostgreSQL, Certbot)
