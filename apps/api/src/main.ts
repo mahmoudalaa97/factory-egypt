@@ -1,15 +1,26 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from './common/pipes/validation.pipe';
-import { APP_FILTER } from './common/filters/http-exception.filter';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
-    cors: true,
+    cors: {
+      origin: process.env.NODE_ENV === 'production' 
+        ? process.env.NEXT_PUBLIC_WEB_URL 
+        : ['http://localhost:3000', 'http://localhost:3002'],
+      credentials: true,
+    },
   });
   
-  app.useGlobalPipes(new ValidationPipe());
-  app.useGlobalFilters(new APP_FILTER());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
   
-  await app.listen(3001);
+  const port = process.env.PORT_API || 3001;
+  await app.listen(port);
+  console.log(`🚀 API server is running on: http://localhost:${port}`);
 }

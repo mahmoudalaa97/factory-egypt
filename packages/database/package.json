@@ -26,9 +26,11 @@
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
+  "dependencies": {
+    "prisma": "^5.0.0"
+  },
   "devDependencies": {
     "@prisma/client": "^5.0.0",
-    "prisma": "^5.0.0",
     "typescript": "^5.0.0",
     "@types/node": "^20.0.0",
     "tsx": "^4.0.0"

@@ -25,3 +25,6 @@ export type {
   Status,
   SubmissionStatus,
 } from '@prisma/client';
+
+// Note: PrismaService should be created in the API package
+// to avoid circular dependencies with @nestjs/common
