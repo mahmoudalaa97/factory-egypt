@@ -1,0 +1,11 @@
+
+> @factory-egypt/ui@1.0.0 build /Users/java/Documents/factory_egypt/packages/ui
+> tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify
+
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+Rebuilding...
+
+Done in 144ms.

@@ -290,7 +290,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 - Initial page load under 3 seconds on standard connections
 - Time to interactive under 5 seconds
 - Images optimized and lazy-loaded
-- Server response time under 500ms
+- Server response time under 200ms
 
 ### Security
 

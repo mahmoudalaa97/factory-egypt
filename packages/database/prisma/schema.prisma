@@ -1,0 +1,150 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum Status {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum SubmissionStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(ADMIN)
+  avatar    String?
+  isActive  Boolean  @default(true)
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  media        Media[]
+  pageContents PageContent[]
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String   @db.Text
+  features    String[] // Array of feature strings
+  icon        String?
+  thumbnail   String?
+  images      String[] // Array of image URLs
+  order       Int      @default(0)
+  status      Status   @default(DRAFT)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  projects    Project[] @relation("ProjectServices")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  client      String?
+  description String   @db.Text
+  year        Int
+  featured    Boolean  @default(false)
+  thumbnail   String?
+  images      String[] // Array of image URLs
+  status      Status   @default(DRAFT)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  services    Service[] @relation("ProjectServices")
+}
+
+model ContactSubmission {
+  id        String           @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  subject   String
+  message   String           @db.Text
+  status    SubmissionStatus @default(NEW)
+  ipAddress String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  path         String
+  mimeType     String
+  size         Int
+  width        Int?
+  height       Int?
+  altText      String?
+  folder       String   @default("general")
+  createdAt    DateTime @default(now())
+
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id])
+  uploadedById String?
+}
+
+model PageContent {
+  id          String   @id @default(cuid())
+  page        String   // home, about, services, contact
+  section     String   // hero, intro, etc.
+  content     Json     // Flexible JSON content
+  metaTitle   String?
+  metaDesc    String?  @db.Text
+  ogImage     String?
+  updatedAt   DateTime @updatedAt
+
+  updatedBy   User?    @relation(fields: [updatedById], references: [id])
+  updatedById String?
+}
+
+model Milestone {
+  id          String  @id @default(cuid())
+  year        Int
+  title       String
+  description String  @db.Text
+  order       Int     @default(0)
+  isVisible   Boolean @default(true)
+}
+
+model Client {
+  id        String  @id @default(cuid())
+  name      String
+  logo      String
+  website   String?
+  order     Int     @default(0)
+  isVisible Boolean @default(true)
+}
+
+model SeoSettings {
+  id              String  @id @default(cuid())
+  page            String  @unique
+  metaTitle       String
+  metaDescription String  @db.Text
+  ogImage         String?
+  keywords        String[]
+}

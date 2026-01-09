@@ -1,0 +1,28 @@
+{
+  "name": "@factory-egypt/ui",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify",
+    "dev": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --watch",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.0.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "lucide-react": "^0.292.0",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}
