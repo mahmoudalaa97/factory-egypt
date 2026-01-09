@@ -1,15 +1,17 @@
-import { IsEmail, IsString, IsNotEmpty, MinLength } from 'class-validator';
+import { IsEmail, IsString, MinLength, MaxLength, IsOptional } from 'class-validator';
 
 export class RegisterDto {
   @IsEmail()
   email: string;
 
   @IsString()
-  @MinLength(6)
+  @MinLength(8)
+  @MaxLength(100)
   password: string;
 
   @IsString()
-  @IsNotEmpty()
+  @MinLength(2)
+  @MaxLength(100)
   name: string;
 }
 
@@ -18,6 +20,31 @@ export class LoginDto {
   email: string;
 
   @IsString()
-  @IsNotEmpty()
+  @MinLength(8)
   password: string;
+}
+
+export class ForgotPasswordDto {
+  @IsEmail()
+  email: string;
+}
+
+export class ResetPasswordDto {
+  @IsString()
+  token: string;
+
+  @IsString()
+  @MinLength(8)
+  password: string;
+}
+
+export class UpdateProfileDto {
+  @IsString()
+  @MinLength(2)
+  @MaxLength(100)
+  name: string;
+
+  @IsOptional()
+  @IsString()
+  avatar?: string;
 }
