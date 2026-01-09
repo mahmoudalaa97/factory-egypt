@@ -23,7 +23,11 @@ export class ContentService {
         };
       }
       try {
-        sections[pc.section] = JSON.parse(pc.content);
+        if (typeof pc.content === 'string') {
+            sections[pc.section] = JSON.parse(pc.content);
+          } else {
+            sections[pc.section] = pc.content;
+          }
       } catch {
         sections[pc.section] = pc.content;
       }

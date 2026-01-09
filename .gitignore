@@ -5,3 +5,5 @@ dist/
 /apps/api/node_modules
 /packages/database/node_modules
 /node_modules
+/.turbo
+/node_modules

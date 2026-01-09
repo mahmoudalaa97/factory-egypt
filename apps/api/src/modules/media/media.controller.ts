@@ -113,7 +113,7 @@ export class MediaController {
     @UploadedFile() file: Express.Multer.File,
     @Body('folder') folder?: string,
     @Body('altText') altText?: string,
-    @User() user: any,
+    @User() user?: any,
   ) {
     if (!file) {
       throw new BadRequestException('No file provided');

@@ -27,7 +27,7 @@ export class ThrottlerGuard implements NestInterceptor {
         statusCode: HttpStatus.TOO_MANY_REQUESTS,
         message: `Rate limit exceeded. Try again in ${Math.ceil((entry.resetTime - now) / 1000)}s`,
         error: 'Too Many Requests',
-      }));
+      }, HttpStatus.TOO_MANY_REQUESTS));
     }
 
     // Increment count

@@ -11,7 +11,7 @@
 | Phase | Tasks | Hours | Status |
 |-------|-------|-------|--------|
 | Phase 1: Foundation | 7 | 17h | ✅ Complete |
-| Phase 2: Backend API | 11 | 40h | ⬜ Not Started |
+| Phase 2: Backend API | 11 | 40h | ✅ Complete |
 | Phase 3: Public Website | 11 | 48h | ⬜ Not Started |
 | Phase 4: Admin Dashboard | 12 | 44h | ⬜ Not Started |
 | Phase 5: Integration | 8 | 28h | ⬜ Not Started |
@@ -179,13 +179,13 @@
 **Description**: Initialize NestJS application with modular structure.
 
 **Tasks**:
-- [ ] Create NestJS app in `apps/api`
-- [ ] Configure Prisma integration
-- [ ] Set up ConfigModule for environment
-- [ ] Create common module (decorators, guards, interceptors, filters)
-- [ ] Set up global validation pipe
-- [ ] Configure CORS for web and admin origins
-- [ ] Add Swagger/OpenAPI documentation
+- [X] Create NestJS app in `apps/api`
+- [X] Configure Prisma integration
+- [X] Set up ConfigModule for environment
+- [X] Create common module (decorators, guards, interceptors, filters)
+- [X] Set up global validation pipe
+- [X] Configure CORS for web and admin origins
+- [X] Add Swagger/OpenAPI documentation
 
 **Acceptance Criteria**:
 - API starts on port 3001
@@ -200,16 +200,16 @@
 **Description**: Implement JWT authentication with refresh tokens.
 
 **Tasks**:
-- [ ] Create auth module with controller and service
-- [ ] Implement local strategy (email/password)
-- [ ] Implement JWT strategy
-- [ ] Create login endpoint with token generation
-- [ ] Create logout endpoint (blacklist token or cookie clear)
-- [ ] Create refresh token endpoint
-- [ ] Implement forgot password (generate reset token)
-- [ ] Implement reset password (validate token, update password)
-- [ ] Add password hashing with bcrypt
-- [ ] Create JwtAuthGuard for protected routes
+- [X] Create auth module with controller and service
+- [X] Implement local strategy (email/password)
+- [X] Implement JWT strategy
+- [X] Create login endpoint with token generation
+- [X] Create logout endpoint (blacklist token or cookie clear)
+- [X] Create refresh token endpoint
+- [X] Implement forgot password (generate reset token)
+- [X] Implement reset password (validate token, update password)
+- [X] Add password hashing with bcrypt
+- [X] Create JwtAuthGuard for protected routes
 
 **Acceptance Criteria**:
 - Login returns access token + sets refresh cookie
@@ -225,14 +225,14 @@
 **Description**: Implement user management for admin accounts.
 
 **Tasks**:
-- [ ] Create users module
-- [ ] Implement list users (Super Admin only)
-- [ ] Implement create user (Super Admin only)
-- [ ] Implement update user
-- [ ] Implement delete user (Super Admin only)
-- [ ] Implement get current user profile
-- [ ] Implement update own profile
-- [ ] Create RolesGuard for authorization
+- [X] Create users module
+- [X] Implement list users (Super Admin only)
+- [X] Implement create user (Super Admin only)
+- [X] Implement update user
+- [X] Implement delete user (Super Admin only)
+- [X] Implement get current user profile
+- [X] Implement update own profile
+- [X] Create RolesGuard for authorization
 
 **Acceptance Criteria**:
 - Only Super Admin can manage users
@@ -248,14 +248,14 @@
 **Description**: Implement CRUD for service categories.
 
 **Tasks**:
-- [ ] Create services module
-- [ ] Implement public list (published only, ordered)
-- [ ] Implement public get by slug (with related projects)
-- [ ] Implement admin list (all statuses)
-- [ ] Implement create service (auto-generate slug)
-- [ ] Implement update service
-- [ ] Implement delete service (check for projects first)
-- [ ] Add validation for all inputs
+- [X] Create services module
+- [X] Implement public list (published only, ordered)
+- [X] Implement public get by slug (with related projects)
+- [X] Implement admin list (all statuses)
+- [X] Implement create service (auto-generate slug)
+- [X] Implement update service
+- [X] Implement delete service (check for projects first)
+- [X] Add validation for all inputs
 
 **Acceptance Criteria**:
 - Public sees only published services
@@ -271,15 +271,15 @@
 **Description**: Implement CRUD for portfolio projects.
 
 **Tasks**:
-- [ ] Create projects module
-- [ ] Implement public list (published, with pagination)
-- [ ] Implement public filtering (by service, year)
-- [ ] Implement public get by slug (with services)
-- [ ] Implement admin list (all statuses)
-- [ ] Implement create project (with service assignment)
-- [ ] Implement update project
-- [ ] Implement delete/archive project
-- [ ] Implement featured project toggle
+- [X] Create projects module
+- [X] Implement public list (published, with pagination)
+- [X] Implement public filtering (by service, year)
+- [X] Implement public get by slug (with services)
+- [X] Implement admin list (all statuses)
+- [X] Implement create project (with service assignment)
+- [X] Implement update project
+- [X] Implement delete/archive project
+- [X] Implement featured project toggle
 
 **Acceptance Criteria**:
 - Public sees only published projects
@@ -295,14 +295,14 @@
 **Description**: Implement page content, milestones, and clients management.
 
 **Tasks**:
-- [ ] Create content module
-- [ ] Implement get page content (public, by page name)
-- [ ] Implement update page content (admin)
-- [ ] Implement milestones CRUD (admin)
-- [ ] Implement public milestones list (visible only)
-- [ ] Implement clients CRUD (admin)
-- [ ] Implement public clients list (visible only)
-- [ ] Support JSON content structure
+- [X] Create content module
+- [X] Implement get page content (public, by page name)
+- [X] Implement update page content (admin)
+- [X] Implement milestones CRUD (admin)
+- [X] Implement public milestones list (visible only)
+- [X] Implement clients CRUD (admin)
+- [X] Implement public clients list (visible only)
+- [X] Support JSON content structure
 
 **Acceptance Criteria**:
 - Page content returns all sections for a page
@@ -318,14 +318,14 @@
 **Description**: Implement contact form submissions.
 
 **Tasks**:
-- [ ] Create contact module
-- [ ] Implement public submit (with reCAPTCHA validation)
-- [ ] Send email notification to admin
-- [ ] Implement admin list (with filtering, pagination)
-- [ ] Implement admin get single submission
-- [ ] Implement status update (new → read → archived)
-- [ ] Implement CSV export
-- [ ] Store IP address for spam tracking
+- [X] Create contact module
+- [X] Implement public submit (with reCAPTCHA validation)
+- [X] Send email notification to admin
+- [X] Implement admin list (with filtering, pagination)
+- [X] Implement admin get single submission
+- [X] Implement status update (new → read → archived)
+- [X] Implement CSV export
+- [X] Store IP address for spam tracking
 
 **Acceptance Criteria**:
 - Form submissions stored with timestamp
@@ -341,15 +341,15 @@
 **Description**: Implement file upload and media library.
 
 **Tasks**:
-- [ ] Create media module
-- [ ] Configure Multer for file uploads
-- [ ] Implement image upload with Sharp optimization
-- [ ] Generate thumbnails automatically
-- [ ] Convert to WebP when possible
-- [ ] Implement list media (with folder filtering)
-- [ ] Implement delete media (remove file + record)
-- [ ] Implement update alt text
-- [ ] Add file type and size validation
+- [X] Create media module
+- [X] Configure Multer for file uploads
+- [X] Implement image upload with Sharp optimization
+- [X] Generate thumbnails automatically
+- [X] Convert to WebP when possible
+- [X] Implement list media (with folder filtering)
+- [X] Implement delete media (remove file + record)
+- [X] Implement update alt text
+- [X] Add file type and size validation
 
 **Acceptance Criteria**:
 - Images optimized on upload
@@ -366,11 +366,11 @@
 **Description**: Implement SEO settings management.
 
 **Tasks**:
-- [ ] Create SEO module
-- [ ] Implement get all SEO settings
-- [ ] Implement get by page
-- [ ] Implement update page SEO
-- [ ] Support keywords array
+- [X] Create SEO module
+- [X] Implement get all SEO settings
+- [X] Implement get by page
+- [X] Implement update page SEO
+- [X] Support keywords array
 
 **Acceptance Criteria**:
 - Each page has editable SEO settings
@@ -385,12 +385,12 @@
 **Description**: Implement comprehensive validation and error handling.
 
 **Tasks**:
-- [ ] Create DTOs with class-validator for all inputs
-- [ ] Implement global exception filter
-- [ ] Create custom exceptions (NotFound, Forbidden, etc.)
-- [ ] Add request logging
-- [ ] Implement response transformation interceptor
-- [ ] Document error response format
+- [X] Create DTOs with class-validator for all inputs
+- [X] Implement global exception filter
+- [X] Create custom exceptions (NotFound, Forbidden, etc.)
+- [X] Add request logging
+- [X] Implement response transformation interceptor
+- [X] Document error response format
 
 **Acceptance Criteria**:
 - All inputs validated with clear messages
@@ -407,12 +407,12 @@
 **Description**: Add rate limiting and security middleware.
 
 **Tasks**:
-- [ ] Implement rate limiting (ThrottlerModule)
-- [ ] Configure limits per endpoint type
-- [ ] Add Helmet for security headers
-- [ ] Configure CSRF protection for mutations
-- [ ] Add request sanitization
-- [ ] Implement brute force protection on login
+- [X] Implement rate limiting (ThrottlerModule)
+- [X] Configure limits per endpoint type
+- [X] Add Helmet for security headers
+- [X] Configure CSRF protection for mutations
+- [X] Add request sanitization
+- [X] Implement brute force protection on login
 
 **Acceptance Criteria**:
 - Contact form: 5 submissions/hour per IP

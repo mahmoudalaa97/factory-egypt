@@ -9,4 +9,5 @@ ignoredBuiltDependencies:
   - bcrypt
   - esbuild
   - prisma
+  - sharp
   - unrs-resolver

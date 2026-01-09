@@ -42,7 +42,7 @@ export class MediaService {
     file: Express.Multer.File,
     folder: string,
     altText?: string,
-    uploadedBy: string,
+    uploadedBy?: string,
   ) {
     // Validate file size (max 10MB)
     const maxSize = 10 * 1024 * 1024; // 10MB

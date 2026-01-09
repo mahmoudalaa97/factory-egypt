@@ -1,4 +1,5 @@
-import { Module, APP_INTERCEPTOR } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard } from './throttler.guard';
 
 @Module({
