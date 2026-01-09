@@ -53,7 +53,7 @@ Edit `.env` with your local configuration:
 
 ```env
 # Database
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/factory_egypt"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5433/factory_egypt"
 
 # JWT (generate a secure random string)
 JWT_SECRET="your-local-dev-secret-key-change-in-production"

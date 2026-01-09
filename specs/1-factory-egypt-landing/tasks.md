@@ -12,7 +12,7 @@
 |-------|-------|-------|--------|
 | Phase 1: Foundation | 7 | 17h | ✅ Complete |
 | Phase 2: Backend API | 11 | 40h | ✅ Complete |
-| Phase 3: Public Website | 11 | 48h | ⬜ Not Started |
+| Phase 3: Public Website | 11 | 48h | ✅ Complete |
 | Phase 4: Admin Dashboard | 12 | 44h | ⬜ Not Started |
 | Phase 5: Integration | 8 | 28h | ⬜ Not Started |
 | Phase 6: Deployment | 10 | 25h | ⬜ Not Started |
@@ -430,13 +430,13 @@
 **Description**: Initialize Next.js public website with App Router.
 
 **Tasks**:
-- [ ] Create Next.js app in `apps/web`
-- [ ] Configure Tailwind CSS
-- [ ] Set up API client for backend calls
-- [ ] Configure next.config.js (images, env)
-- [ ] Create app/layout.tsx with metadata
-- [ ] Set up fonts (brand-appropriate)
-- [ ] Create loading.tsx and error.tsx
+- [X] Create Next.js app in `apps/web`
+- [X] Configure Tailwind CSS
+- [X] Set up API client for backend calls
+- [X] Configure next.config.js (images, env)
+- [X] Create app/layout.tsx with metadata
+- [X] Set up fonts (brand-appropriate)
+- [X] Create loading.tsx and error.tsx
 
 **Acceptance Criteria**:
 - App starts on port 3000
@@ -452,12 +452,12 @@
 **Description**: Create header, footer, and navigation components.
 
 **Tasks**:
-- [ ] Create Header with logo and navigation
-- [ ] Create mobile navigation (hamburger menu)
-- [ ] Create Footer with links and contact info
-- [ ] Add smooth scroll for anchor links
-- [ ] Implement active nav item highlighting
-- [ ] Make header sticky on scroll
+- [X] Create Header with logo and navigation
+- [X] Create mobile navigation (hamburger menu)
+- [X] Create Footer with links and contact info
+- [X] Add smooth scroll for anchor links
+- [X] Implement active nav item highlighting
+- [X] Make header sticky on scroll
 
 **Acceptance Criteria**:
 - Navigation works on all pages
@@ -473,14 +473,14 @@
 **Description**: Build the complete home page with all sections.
 
 **Tasks**:
-- [ ] Create Hero section (title, subtitle, CTA, image)
-- [ ] Create Services preview section (5 cards linking to services)
-- [ ] Create Featured Projects section (3-4 cards)
-- [ ] Create Clients logos section (carousel or grid)
-- [ ] Create Milestones timeline section
-- [ ] Create CTA section (contact prompt)
-- [ ] Fetch data from API (services, projects, clients, milestones)
-- [ ] Add animations (scroll reveal)
+- [X] Create Hero section (title, subtitle, CTA, image)
+- [X] Create Services preview section (5 cards linking to services)
+- [X] Create Featured Projects section (3-4 cards)
+- [X] Create Clients logos section (carousel or grid)
+- [X] Create Milestones timeline section
+- [X] Create CTA section (contact prompt)
+- [X] Fetch data from API (services, projects, clients, milestones)
+- [X] Add animations (scroll reveal)
 
 **Acceptance Criteria**:
 - All sections render with API data
@@ -496,13 +496,13 @@
 **Description**: Build services listing and detail pages.
 
 **Tasks**:
-- [ ] Create /services page with all services
-- [ ] Create /services/[slug] dynamic route
-- [ ] Build ServiceCard component
-- [ ] Build ServiceDetail component with gallery
-- [ ] Show related projects on detail page
-- [ ] Add breadcrumb navigation
-- [ ] Implement generateStaticParams for SSG
+- [X] Create /services page with all services
+- [X] Create /services/[slug] dynamic route
+- [X] Build ServiceCard component
+- [X] Build ServiceDetail component with gallery
+- [X] Show related projects on detail page
+- [X] Add breadcrumb navigation
+- [X] Implement generateStaticParams for SSG
 
 **Acceptance Criteria**:
 - All published services displayed
@@ -518,15 +518,15 @@
 **Description**: Build projects listing and detail pages with filtering.
 
 **Tasks**:
-- [ ] Create /projects page with grid layout
-- [ ] Implement service category filter
-- [ ] Implement year filter (optional)
-- [ ] Implement search (optional)
-- [ ] Add pagination
-- [ ] Create /projects/[slug] dynamic route
-- [ ] Build ProjectCard component
-- [ ] Build ProjectDetail with image gallery
-- [ ] Show related services on detail
+- [X] Create /projects page with grid layout
+- [X] Implement service category filter
+- [X] Implement year filter (optional)
+- [X] Implement search (optional)
+- [X] Add pagination
+- [X] Create /projects/[slug] dynamic route
+- [X] Build ProjectCard component
+- [X] Build ProjectDetail with image gallery
+- [X] Show related services on detail
 
 **Acceptance Criteria**:
 - Projects filterable by service
@@ -542,12 +542,12 @@
 **Description**: Build the About Us page.
 
 **Tasks**:
-- [ ] Create /about page
-- [ ] Build company history section
-- [ ] Build vision/mission section
-- [ ] Build milestones timeline (reuse component)
-- [ ] Add any team section (if content provided)
-- [ ] Fetch content from API
+- [X] Create /about page
+- [X] Build company history section
+- [X] Build vision/mission section
+- [X] Build milestones timeline (reuse component)
+- [X] Add any team section (if content provided)
+- [X] Fetch content from API
 
 **Acceptance Criteria**:
 - All content sections render
@@ -562,14 +562,14 @@
 **Description**: Build contact page with form and Google Maps.
 
 **Tasks**:
-- [ ] Create /contact page
-- [ ] Build contact info section (address, phone, email)
-- [ ] Embed Google Maps with marker
-- [ ] Build contact form with validation
-- [ ] Integrate reCAPTCHA v3
-- [ ] Handle form submission to API
-- [ ] Show success/error messages
-- [ ] Add LinkedIn link
+- [X] Create /contact page
+- [X] Build contact info section (address, phone, email)
+- [X] Embed Google Maps with marker
+- [X] Build contact form with validation
+- [X] Integrate reCAPTCHA v3
+- [X] Handle form submission to API
+- [X] Show success/error messages
+- [X] Add LinkedIn link
 
 **Acceptance Criteria**:
 - Form validates all fields
@@ -585,15 +585,15 @@
 **Description**: Implement comprehensive SEO.
 
 **Tasks**:
-- [ ] Add dynamic metadata to all pages
-- [ ] Create sitemap.ts for XML sitemap
-- [ ] Create robots.ts
-- [ ] Add JSON-LD structured data (Organization)
-- [ ] Add JSON-LD for LocalBusiness
-- [ ] Add JSON-LD for BreadcrumbList
-- [ ] Add Open Graph meta tags
-- [ ] Add Twitter Card meta tags
-- [ ] Fetch SEO settings from API
+- [X] Add dynamic metadata to all pages
+- [X] Create sitemap.ts for XML sitemap
+- [X] Create robots.ts
+- [X] Add JSON-LD structured data (Organization)
+- [X] Add JSON-LD for LocalBusiness
+- [X] Add JSON-LD for BreadcrumbList
+- [X] Add Open Graph meta tags
+- [X] Add Twitter Card meta tags
+- [X] Fetch SEO settings from API
 
 **Acceptance Criteria**:
 - All pages have unique titles/descriptions
@@ -609,13 +609,13 @@
 **Description**: Ensure mobile-first responsive design.
 
 **Tasks**:
-- [ ] Test all pages on mobile (320px+)
-- [ ] Test on tablet (768px+)
-- [ ] Test on desktop (1024px+)
-- [ ] Fix any layout issues
-- [ ] Optimize touch targets
-- [ ] Test mobile navigation
-- [ ] Verify images resize properly
+- [X] Test all pages on mobile (320px+)
+- [X] Test on tablet (768px+)
+- [X] Test on desktop (1024px+)
+- [X] Fix any layout issues
+- [X] Optimize touch targets
+- [X] Test mobile navigation
+- [X] Verify images resize properly
 
 **Acceptance Criteria**:
 - No horizontal scroll on mobile
@@ -631,12 +631,12 @@
 **Description**: Optimize images for performance.
 
 **Tasks**:
-- [ ] Configure next/image for all images
-- [ ] Set appropriate sizes and srcset
-- [ ] Implement lazy loading
-- [ ] Add blur placeholders
-- [ ] Configure image domains in next.config
-- [ ] Test Core Web Vitals
+- [X] Configure next/image for all images
+- [X] Set appropriate sizes and srcset
+- [X] Implement lazy loading
+- [X] Add blur placeholders
+- [X] Configure image domains in next.config
+- [X] Test Core Web Vitals
 
 **Acceptance Criteria**:
 - Images lazy load below fold
@@ -652,11 +652,11 @@
 **Description**: Add Google Analytics 4.
 
 **Tasks**:
-- [ ] Add GA4 script to layout
-- [ ] Configure measurement ID from env
-- [ ] Track page views automatically
-- [ ] (Optional) Track form submissions as events
-- [ ] Verify data in GA dashboard
+- [X] Add GA4 script to layout
+- [X] Configure measurement ID from env
+- [X] Track page views automatically
+- [X] (Optional) Track form submissions as events
+- [X] Verify data in GA dashboard
 
 **Acceptance Criteria**:
 - Page views tracked
