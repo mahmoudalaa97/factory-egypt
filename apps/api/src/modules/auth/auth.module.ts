@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { CommonModule } from "../../common/common.module";
 import { AuthService } from "./auth.service";
 import { AuthController } from "./auth.controller";
 import { UsersModule } from "../users/users.module";
@@ -9,6 +10,7 @@ import { LocalStrategy } from "./local.strategy";
 
 @Module({
   imports: [
+    CommonModule,
     UsersModule,
     PassportModule,
     JwtModule.register({

@@ -6,8 +6,9 @@ import Link from "next/link";
 import { adminApi } from "../../lib/api";
 import { toast } from "sonner";
 import { FaLock, FaSpinner, FaCheckCircle } from "react-icons/fa";
+import { Suspense } from "react";
 
-export default function ResetPasswordPage() {
+function ResetPasswordPageContent() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -158,5 +159,13 @@ export default function ResetPasswordPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ResetPasswordPageContent />
+    </Suspense>
   );
 }

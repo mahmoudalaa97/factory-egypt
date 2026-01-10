@@ -59,13 +59,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string) => {
     try {
       const response = await adminApi.login(email, password);
-      const { access_token, user: userData } = response;
+      
+      // Handle both response formats: {data: {accessToken, user}} and {accessToken, user}
+      const responseData = response.data || response;
+      const { accessToken, user: userData } = responseData;
 
-      localStorage.setItem("token", access_token);
+      if (!accessToken) {
+        throw new Error("No access token received from server");
+      }
+
+      // Store token in both localStorage and as a cookie for middleware compatibility
+      if (typeof window !== "undefined") {
+        localStorage.setItem("token", accessToken);
+        // Set cookie for middleware (7 days expiry)
+        document.cookie = `token=${accessToken}; path=/; max-age=604800; SameSite=Lax`;
+      }
+      
       setUser(userData);
       router.push("/dashboard");
     } catch (error: any) {
-      throw new Error(error.response?.data?.message || "Login failed");
+      console.error("Login error:", error);
+      throw new Error(error.response?.data?.message || error.message || "Login failed");
     }
   };
 
@@ -75,7 +89,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
-      localStorage.removeItem("token");
+      // Clear token from both localStorage and cookie
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("token");
+        // Clear the cookie
+        document.cookie = "token=; path=/; max-age=0";
+      }
       setUser(null);
       router.push("/login");
     }

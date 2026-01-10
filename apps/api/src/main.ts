@@ -40,3 +40,8 @@ async function bootstrap() {
     `📚 API documentation available at: http://localhost:${port}/api`,
   );
 }
+
+bootstrap().catch((err) => {
+  console.error("Failed to start API server:", err);
+  process.exit(1);
+});

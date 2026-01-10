@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useAuth } from "../../contexts/AuthContext";
 import { toast } from "sonner";
 import { FaEnvelope, FaLock, FaSpinner } from "react-icons/fa";
+import { Suspense } from "react";
 
-export default function LoginPage() {
+function LoginPageContent() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -134,5 +135,13 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LoginPageContent />
+    </Suspense>
   );
 }
