@@ -153,4 +153,35 @@ export class AuthService {
       message: "Password has been reset successfully",
     };
   }
+
+  async refreshToken(refreshToken: string) {
+    try {
+      const payload = this.jwtService.verify(refreshToken);
+      const user = await this.prismaService.user.findUnique({
+        where: { id: payload.sub },
+      });
+
+      if (!user || !user.isActive) {
+        throw new UnauthorizedException("Invalid refresh token");
+      }
+
+      const accessToken = this.jwtService.sign({
+        email: user.email,
+        sub: user.id,
+        role: user.role,
+      });
+
+      return {
+        accessToken,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          role: user.role,
+        },
+      };
+    } catch (error) {
+      throw new UnauthorizedException("Invalid refresh token");
+    }
+  }
 }

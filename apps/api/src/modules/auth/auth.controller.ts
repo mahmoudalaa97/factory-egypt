@@ -46,6 +46,15 @@ export class AuthController {
   }
 
   @Public()
+  @Post("refresh")
+  @ApiOperation({ summary: "Refresh access token" })
+  @ApiResponse({ status: 200, description: "Token refreshed" })
+  @ApiResponse({ status: 401, description: "Invalid refresh token" })
+  async refresh(@Body("refreshToken") refreshToken: string) {
+    return this.authService.refreshToken(refreshToken);
+  }
+
+  @Public()
   @Post("forgot-password")
   @ApiOperation({ summary: "Request password reset" })
   @ApiResponse({ status: 200, description: "Reset email sent" })

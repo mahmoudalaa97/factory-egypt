@@ -37,6 +37,7 @@ export default function ProjectsPage() {
   };
 
   const filterProjects = () => {
+    console.log(projects);
     let filtered = [...projects];
     if (statusFilter !== "all") {
       filtered = filtered.filter((p) => p.status === statusFilter);

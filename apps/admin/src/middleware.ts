@@ -11,8 +11,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check for auth token
-  const token = request.cookies.get("token")?.value;
+  // Check for auth token in cookie OR Authorization header
+  const cookieToken = request.cookies.get("token")?.value;
+  const headerToken = request.headers
+    .get("authorization")
+    ?.replace("Bearer ", "");
+  const token = cookieToken || headerToken;
 
   // If no token and trying to access protected route, redirect to login
   if (!token && !publicPaths.includes(pathname)) {

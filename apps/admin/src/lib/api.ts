@@ -101,45 +101,45 @@ export const adminApi = {
 
   // Services
   getServices: async () => {
-    const { data } = await api.get("/services/admin");
+    const { data } = await api.get("/admin/services");
     return data;
   },
   getService: async (id: string) => {
-    const { data } = await api.get(`/services/admin/${id}`);
+    const { data } = await api.get(`/admin/services/${id}`);
     return data;
   },
   createService: async (serviceData: any) => {
-    const { data } = await api.post("/services", serviceData);
+    const { data } = await api.post("/admin/services", serviceData);
     return data;
   },
   updateService: async (id: string, serviceData: any) => {
-    const { data } = await api.put(`/services/${id}`, serviceData);
+    const { data } = await api.put(`/admin/services/${id}`, serviceData);
     return data;
   },
   deleteService: async (id: string) => {
-    const { data } = await api.delete(`/services/${id}`);
+    const { data } = await api.delete(`/admin/services/${id}`);
     return data;
   },
 
   // Projects
   getProjects: async (params?: any) => {
-    const { data } = await api.get("/projects/admin", { params });
+    const { data } = await api.get("/admin/projects", { params });
     return data;
   },
   getProject: async (id: string) => {
-    const { data } = await api.get(`/projects/admin/${id}`);
+    const { data } = await api.get(`/admin/projects/${id}`);
     return data;
   },
   createProject: async (projectData: any) => {
-    const { data } = await api.post("/projects", projectData);
+    const { data } = await api.post("/admin/projects", projectData);
     return data;
   },
   updateProject: async (id: string, projectData: any) => {
-    const { data } = await api.put(`/projects/${id}`, projectData);
+    const { data } = await api.put(`/admin/projects/${id}`, projectData);
     return data;
   },
   deleteProject: async (id: string) => {
-    const { data } = await api.delete(`/projects/${id}`);
+    const { data } = await api.delete(`/admin/projects/${id}`);
     return data;
   },
 
@@ -153,59 +153,61 @@ export const adminApi = {
     return data;
   },
   getMilestones: async () => {
-    const { data } = await api.get("/content/milestones/admin");
+    const { data } = await api.get("/admin/milestones");
     return data;
   },
   createMilestone: async (milestoneData: any) => {
-    const { data } = await api.post("/content/milestones", milestoneData);
+    const { data } = await api.post("/admin/milestones", milestoneData);
     return data;
   },
   updateMilestone: async (id: string, milestoneData: any) => {
-    const { data } = await api.put(`/content/milestones/${id}`, milestoneData);
+    const { data } = await api.put(`/admin/milestones/${id}`, milestoneData);
     return data;
   },
   deleteMilestone: async (id: string) => {
-    const { data } = await api.delete(`/content/milestones/${id}`);
+    const { data } = await api.delete(`/admin/milestones/${id}`);
     return data;
   },
   getClients: async () => {
-    const { data } = await api.get("/content/clients/admin");
+    const { data } = await api.get("/admin/clients");
     return data;
   },
   createClient: async (clientData: any) => {
-    const { data } = await api.post("/content/clients", clientData);
+    const { data } = await api.post("/admin/clients", clientData);
     return data;
   },
   updateClient: async (id: string, clientData: any) => {
-    const { data } = await api.put(`/content/clients/${id}`, clientData);
+    const { data } = await api.put(`/admin/clients/${id}`, clientData);
     return data;
   },
   deleteClient: async (id: string) => {
-    const { data } = await api.delete(`/content/clients/${id}`);
+    const { data } = await api.delete(`/admin/clients/${id}`);
     return data;
   },
 
   // Contact Submissions
   getContactSubmissions: async (params?: any) => {
-    const { data } = await api.get("/contact", { params });
+    const { data } = await api.get("/admin/inquiries", { params });
     return data;
   },
   getContactSubmission: async (id: string) => {
-    const { data } = await api.get(`/contact/${id}`);
+    const { data } = await api.get(`/admin/inquiries/${id}`);
     return data;
   },
   updateContactStatus: async (id: string, status: string) => {
-    const { data } = await api.patch(`/contact/${id}/status`, { status });
+    const { data } = await api.put(`/admin/inquiries/${id}`, { status });
     return data;
   },
   exportContactSubmissions: async () => {
-    const { data } = await api.get("/contact/export", { responseType: "blob" });
+    const { data } = await api.get("/admin/inquiries/export", {
+      responseType: "blob",
+    });
     return data;
   },
 
   // Media
   getMedia: async (params?: any) => {
-    const { data } = await api.get("/media", { params });
+    const { data } = await api.get("/admin/media", { params });
     return data;
   },
   uploadMedia: async (file: File, folder: string, altText?: string) => {
@@ -214,17 +216,17 @@ export const adminApi = {
     formData.append("folder", folder);
     if (altText) formData.append("altText", altText);
 
-    const { data } = await api.post("/media/upload", formData, {
+    const { data } = await api.post("/admin/media", formData, {
       headers: { "Content-Type": "multipart/form-data" },
     });
     return data;
   },
   updateMedia: async (id: string, updates: any) => {
-    const { data } = await api.put(`/media/${id}`, updates);
+    const { data } = await api.put(`/admin/media/${id}`, updates);
     return data;
   },
   deleteMedia: async (id: string) => {
-    const { data } = await api.delete(`/media/${id}`);
+    const { data } = await api.delete(`/admin/media/${id}`);
     return data;
   },
 

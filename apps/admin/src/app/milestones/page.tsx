@@ -11,6 +11,7 @@ export default function MilestonesPage() {
   const [milestones, setMilestones] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     year: "",
     title: "",
@@ -35,17 +36,41 @@ export default function MilestonesPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await adminApi.createMilestone(formData);
-      toast.success("Milestone added");
+      if (editingId) {
+        await adminApi.updateMilestone(editingId, formData);
+        toast.success("Milestone updated");
+      } else {
+        await adminApi.createMilestone(formData);
+        toast.success("Milestone added");
+      }
       setShowForm(false);
+      setEditingId(null);
       setFormData({ year: "", title: "", description: "" });
       loadMilestones();
     } catch (error) {
-      toast.error("Failed to add milestone");
+      toast.error(editingId ? "Failed to update milestone" : "Failed to add milestone");
     }
   };
 
+  const handleEdit = (milestone: any) => {
+    setEditingId(milestone.id);
+    setFormData({
+      year: milestone.year,
+      title: milestone.title,
+      description: milestone.description,
+    });
+    setShowForm(true);
+  };
+
+  const handleCancelEdit = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setFormData({ year: "", title: "", description: "" });
+  };
+
   const handleDelete = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this milestone?")) return;
+
     try {
       await adminApi.deleteMilestone(id);
       toast.success("Milestone deleted");
@@ -71,9 +96,15 @@ export default function MilestonesPage() {
         <Breadcrumbs />
 
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-bold">Company Milestones</h1>
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Company Milestones</h1>
+            <p className="text-gray-600 mt-1">Manage company achievements and timeline</p>
+          </div>
           <button
-            onClick={() => setShowForm(!showForm)}
+            onClick={() => {
+              setShowForm(!showForm);
+              if (showForm) handleCancelEdit();
+            }}
             className="btn-primary flex items-center gap-2"
           >
             <FaPlus />
@@ -83,9 +114,12 @@ export default function MilestonesPage() {
 
         {showForm && (
           <div className="card p-6 mb-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
+              {editingId ? "Edit Milestone" : "Add New Milestone"}
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="label">Year</label>
+                <label className="label">Year *</label>
                 <input
                   type="text"
                   value={formData.year}
@@ -98,7 +132,7 @@ export default function MilestonesPage() {
                 />
               </div>
               <div>
-                <label className="label">Title</label>
+                <label className="label">Title *</label>
                 <input
                   type="text"
                   value={formData.title}
@@ -107,10 +141,11 @@ export default function MilestonesPage() {
                   }
                   required
                   className="input"
+                  placeholder="Major Achievement"
                 />
               </div>
               <div>
-                <label className="label">Description</label>
+                <label className="label">Description *</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) =>
@@ -122,15 +157,16 @@ export default function MilestonesPage() {
                   required
                   rows={3}
                   className="input"
+                  placeholder="Describe the milestone..."
                 />
               </div>
               <div className="flex gap-2">
                 <button type="submit" className="btn-primary">
-                  Add Milestone
+                  {editingId ? "Update Milestone" : "Add Milestone"}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShowForm(false)}
+                  onClick={handleCancelEdit}
                   className="btn-secondary"
                 >
                   Cancel
@@ -144,23 +180,33 @@ export default function MilestonesPage() {
           {milestones.map((milestone) => (
             <div
               key={milestone.id}
-              className="card p-6 flex items-start justify-between"
+              className="card p-6 flex items-start justify-between hover:shadow-lg transition"
             >
-              <div>
+              <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="text-2xl font-bold text-primary-600">
                     {milestone.year}
                   </span>
-                  <h3 className="text-lg font-semibold">{milestone.title}</h3>
+                  <h3 className="text-lg font-semibold text-gray-900">
+                    {milestone.title}
+                  </h3>
                 </div>
                 <p className="text-gray-600">{milestone.description}</p>
               </div>
-              <button
-                onClick={() => handleDelete(milestone.id)}
-                className="btn-ghost text-red-600 px-3 py-1 text-sm"
-              >
-                Delete
-              </button>
+              <div className="flex gap-2 ml-4">
+                <button
+                  onClick={() => handleEdit(milestone)}
+                  className="btn-ghost text-primary-600 px-3 py-1 text-sm hover:bg-primary-50"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(milestone.id)}
+                  className="btn-ghost text-red-600 px-3 py-1 text-sm hover:bg-red-50"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           ))}
         </div>

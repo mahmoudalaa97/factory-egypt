@@ -72,7 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (typeof window !== "undefined") {
         localStorage.setItem("token", accessToken);
         // Set cookie for middleware (7 days expiry)
-        document.cookie = `token=${accessToken}; path=/; max-age=604800; SameSite=Lax`;
+        const isProduction = process.env.NODE_ENV === "production";
+        document.cookie = `token=${accessToken}; path=/; max-age=604800; SameSite=Lax${isProduction ? "; Secure" : ""}`;
       }
       
       setUser(userData);

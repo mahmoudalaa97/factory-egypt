@@ -12,6 +12,7 @@ export default function ClientsPage() {
   const [clients, setClients] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({ name: "", logo: "", website: "" });
 
   useEffect(() => {
@@ -32,17 +33,41 @@ export default function ClientsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await adminApi.createClient(formData);
-      toast.success("Client added");
+      if (editingId) {
+        await adminApi.updateClient(editingId, formData);
+        toast.success("Client updated");
+      } else {
+        await adminApi.createClient(formData);
+        toast.success("Client added");
+      }
       setShowForm(false);
+      setEditingId(null);
       setFormData({ name: "", logo: "", website: "" });
       loadClients();
     } catch (error) {
-      toast.error("Failed to add client");
+      toast.error(editingId ? "Failed to update client" : "Failed to add client");
     }
   };
 
+  const handleEdit = (client: any) => {
+    setEditingId(client.id);
+    setFormData({
+      name: client.name,
+      logo: client.logo,
+      website: client.website || "",
+    });
+    setShowForm(true);
+  };
+
+  const handleCancelEdit = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setFormData({ name: "", logo: "", website: "" });
+  };
+
   const handleDelete = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this client?")) return;
+
     try {
       await adminApi.deleteClient(id);
       toast.success("Client deleted");
@@ -68,9 +93,15 @@ export default function ClientsPage() {
         <Breadcrumbs />
 
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-bold">Client Logos</h1>
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Client Logos</h1>
+            <p className="text-gray-600 mt-1">Manage client logos displayed on the website</p>
+          </div>
           <button
-            onClick={() => setShowForm(!showForm)}
+            onClick={() => {
+              setShowForm(!showForm);
+              if (showForm) handleCancelEdit();
+            }}
             className="btn-primary flex items-center gap-2"
           >
             <FaPlus />
@@ -80,9 +111,12 @@ export default function ClientsPage() {
 
         {showForm && (
           <div className="card p-6 mb-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
+              {editingId ? "Edit Client" : "Add New Client"}
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="label">Client Name</label>
+                <label className="label">Client Name *</label>
                 <input
                   type="text"
                   value={formData.name}
@@ -91,10 +125,11 @@ export default function ClientsPage() {
                   }
                   required
                   className="input"
+                  placeholder="Company Name"
                 />
               </div>
               <div>
-                <label className="label">Logo URL</label>
+                <label className="label">Logo URL *</label>
                 <input
                   type="text"
                   value={formData.logo}
@@ -103,6 +138,7 @@ export default function ClientsPage() {
                   }
                   required
                   className="input"
+                  placeholder="/uploads/clients/logo.png"
                 />
               </div>
               <div>
@@ -117,15 +153,16 @@ export default function ClientsPage() {
                     }))
                   }
                   className="input"
+                  placeholder="https://example.com"
                 />
               </div>
               <div className="flex gap-2">
                 <button type="submit" className="btn-primary">
-                  Add Client
+                  {editingId ? "Update Client" : "Add Client"}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShowForm(false)}
+                  onClick={handleCancelEdit}
                   className="btn-secondary"
                 >
                   Cancel
@@ -146,13 +183,25 @@ export default function ClientsPage() {
                   className="object-contain p-2"
                 />
               </div>
-              <p className="text-sm text-center truncate">{client.name}</p>
-              <button
-                onClick={() => handleDelete(client.id)}
-                className="absolute top-2 right-2 bg-red-600 text-white px-2 py-1 text-xs rounded opacity-0 group-hover:opacity-100 transition"
-              >
-                Delete
-              </button>
+              <p className="text-sm text-center truncate font-medium">
+                {client.name}
+              </p>
+              <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition">
+                <button
+                  onClick={() => handleEdit(client)}
+                  className="bg-primary-600 text-white px-2 py-1 text-xs rounded hover:bg-primary-700"
+                  title="Edit"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(client.id)}
+                  className="bg-red-600 text-white px-2 py-1 text-xs rounded hover:bg-red-700"
+                  title="Delete"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           ))}
         </div>

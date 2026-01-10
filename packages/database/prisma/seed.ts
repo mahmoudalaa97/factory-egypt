@@ -6,13 +6,14 @@ async function main() {
   console.log("Seeding database...");
 
   // Create Super Admin user
+  // Default credentials: admin@admin.com / Admin123!
   const adminUser = await prisma.user.upsert({
     where: { email: "admin@admin.com" },
     update: {},
     create: {
       email: "admin@admin.com",
       name: "Super Admin",
-      password: "$2b$10$your-hashed-password-here", // Replace with actual hash
+      password: "$2b$10$1MSEr.I4q1bOY0pT9wi27uN8cHL2eDtCqo8dvWB.gBJ4RCsdGcExG", // Admin123!
       role: "SUPER_ADMIN",
     },
   });
