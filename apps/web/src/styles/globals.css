@@ -3,21 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-poppins: 'Poppins', system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-poppins: "Poppins", system-ui, sans-serif;
 }
 
 @layer base {
   * {
     @apply border-gray-200;
   }
-  
+
   body {
     @apply bg-white text-gray-900 antialiased;
     font-family: var(--font-inter);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-poppins);
     @apply font-semibold;
   }

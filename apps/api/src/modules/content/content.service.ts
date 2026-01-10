@@ -1,5 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
 
 @Injectable()
 export class ContentService {
@@ -8,7 +8,7 @@ export class ContentService {
   async getPageContent(page: string) {
     const pageContents = await this.prisma.pageContent.findMany({
       where: { page },
-      orderBy: { section: 'asc' },
+      orderBy: { section: "asc" },
     });
 
     const sections: any = {};
@@ -23,11 +23,11 @@ export class ContentService {
         };
       }
       try {
-        if (typeof pc.content === 'string') {
-            sections[pc.section] = JSON.parse(pc.content);
-          } else {
-            sections[pc.section] = pc.content;
-          }
+        if (typeof pc.content === "string") {
+          sections[pc.section] = JSON.parse(pc.content);
+        } else {
+          sections[pc.section] = pc.content;
+        }
       } catch {
         sections[pc.section] = pc.content;
       }
@@ -40,7 +40,12 @@ export class ContentService {
     };
   }
 
-  async updatePageContent(page: string, section: string, content: any, userId: string) {
+  async updatePageContent(
+    page: string,
+    section: string,
+    content: any,
+    userId: string,
+  ) {
     // Check if content exists
     const where: any = {
       page,
@@ -51,7 +56,8 @@ export class ContentService {
       where,
     });
 
-    const contentStr = typeof content === 'string' ? content : JSON.stringify(content);
+    const contentStr =
+      typeof content === "string" ? content : JSON.stringify(content);
 
     if (existing) {
       return this.prisma.pageContent.update({
@@ -77,13 +83,13 @@ export class ContentService {
   async getMilestones() {
     return this.prisma.milestone.findMany({
       where: { isVisible: true },
-      orderBy: [{ year: 'asc' }, { order: 'asc' }],
+      orderBy: [{ year: "asc" }, { order: "asc" }],
     });
   }
 
   async getMilestonesAdmin() {
     return this.prisma.milestone.findMany({
-      orderBy: [{ year: 'asc' }, { order: 'asc' }],
+      orderBy: [{ year: "asc" }, { order: "asc" }],
     });
   }
 
@@ -117,13 +123,13 @@ export class ContentService {
   async getClients() {
     return this.prisma.client.findMany({
       where: { isVisible: true },
-      orderBy: { order: 'asc' },
+      orderBy: { order: "asc" },
     });
   }
 
   async getClientsAdmin() {
     return this.prisma.client.findMany({
-      orderBy: { order: 'asc' },
+      orderBy: { order: "asc" },
     });
   }
 

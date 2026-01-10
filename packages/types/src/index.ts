@@ -10,7 +10,7 @@ export interface BaseEntity {
 export interface User extends BaseEntity {
   email: string;
   name: string;
-  role: 'ADMIN' | 'SUPER_ADMIN';
+  role: "ADMIN" | "SUPER_ADMIN";
   avatar?: string;
   isActive: boolean;
   lastLogin?: Date;
@@ -25,7 +25,7 @@ export interface Service extends BaseEntity {
   thumbnail?: string;
   images: string[];
   order: number;
-  status: 'DRAFT' | 'PUBLISHED';
+  status: "DRAFT" | "PUBLISHED";
 }
 
 export interface Project extends BaseEntity {
@@ -37,7 +37,7 @@ export interface Project extends BaseEntity {
   featured: boolean;
   thumbnail?: string;
   images: string[];
-  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
 }
 
 export interface ContactSubmission extends BaseEntity {
@@ -47,7 +47,7 @@ export interface ContactSubmission extends BaseEntity {
   company?: string;
   subject: string;
   message: string;
-  status: 'NEW' | 'READ' | 'ARCHIVED';
+  status: "NEW" | "READ" | "ARCHIVED";
   ipAddress?: string;
   readAt?: Date;
 }

@@ -1,13 +1,17 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
-import { UpdateMediaDto } from './dto/media.dto';
-import * as sharp from 'sharp';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
+import { UpdateMediaDto } from "./dto/media.dto";
+import * as sharp from "sharp";
 
 @Injectable()
 export class MediaService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(folder?: string, type?: 'image' | 'document') {
+  async findAll(folder?: string, type?: "image" | "document") {
     const where: any = {};
 
     if (folder) {
@@ -16,13 +20,13 @@ export class MediaService {
 
     if (type) {
       where.mimeType = {
-        startsWith: type === 'image' ? 'image/' : 'application/',
+        startsWith: type === "image" ? "image/" : "application/",
       };
     }
 
     return this.prisma.media.findMany({
       where,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
     });
   }
 
@@ -47,20 +51,20 @@ export class MediaService {
     // Validate file size (max 10MB)
     const maxSize = 10 * 1024 * 1024; // 10MB
     if (file.size > maxSize) {
-      throw new BadRequestException('File size exceeds maximum of 10MB');
+      throw new BadRequestException("File size exceeds maximum of 10MB");
     }
 
     // Validate file type
     const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/webp',
-      'image/gif',
-      'application/pdf',
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+      "application/pdf",
     ];
 
     if (!allowedTypes.includes(file.mimetype)) {
-      throw new BadRequestException('File type not allowed');
+      throw new BadRequestException("File type not allowed");
     }
 
     // Process image if applicable
@@ -68,7 +72,7 @@ export class MediaService {
     let width: number | undefined;
     let height: number | undefined;
 
-    if (file.mimetype.startsWith('image/')) {
+    if (file.mimetype.startsWith("image/")) {
       const buffer = file.buffer;
       const image = sharp(buffer);
 
@@ -79,35 +83,37 @@ export class MediaService {
 
       // Validate max dimensions
       if (width > 4096 || height > 4096) {
-        throw new BadRequestException('Image dimensions exceed maximum of 4096x4096');
+        throw new BadRequestException(
+          "Image dimensions exceed maximum of 4096x4096",
+        );
       }
 
       // Optimize image (resize if too large, convert to WebP)
       const processed = image
         .resize(Math.min(width, 1920), Math.min(height, 1080), {
-          fit: 'inside',
+          fit: "inside",
           withoutEnlargement: true,
         })
         .webp({ quality: 80 });
 
-      filename = `${Date.now()}-${file.originalname.replace(/\.[^/.]+$/, '')}.webp`;
+      filename = `${Date.now()}-${file.originalname.replace(/\.[^/.]+$/, "")}.webp`;
       const optimizedBuffer = await processed.toBuffer();
-      
+
       // In production, save to S3 or local storage
       // For now, we'll return the data URL
       const path = `/uploads/${filename}`;
-      
+
       return this.prisma.media.create({
         data: {
           filename,
           originalName: file.originalname,
           path,
-          mimeType: 'image/webp',
+          mimeType: "image/webp",
           size: optimizedBuffer.length,
           width,
           height,
           altText,
-          folder: folder || 'general',
+          folder: folder || "general",
           uploadedById: uploadedBy,
         },
       });
@@ -115,7 +121,7 @@ export class MediaService {
 
     // For non-images (PDFs, etc.)
     const path = `/uploads/${Date.now()}-${file.originalname}`;
-    
+
     return this.prisma.media.create({
       data: {
         filename,
@@ -124,7 +130,7 @@ export class MediaService {
         mimeType: file.mimetype,
         size: file.size,
         altText,
-        folder: folder || 'general',
+        folder: folder || "general",
         uploadedById: uploadedBy,
       },
     });
@@ -152,7 +158,7 @@ export class MediaService {
       this.prisma.media.count(),
       this.prisma.media.aggregate({ _sum: { size: true } }),
       this.prisma.media.groupBy({
-        by: ['mimeType'],
+        by: ["mimeType"],
         _count: true,
       }),
     ]);
@@ -161,7 +167,7 @@ export class MediaService {
       total: totalCount,
       totalSize: totalSize._sum.size || 0,
       byType: byType.map((group) => ({
-        type: group.mimeType.startsWith('image/') ? 'image' : 'document',
+        type: group.mimeType.startsWith("image/") ? "image" : "document",
         count: group._count,
       })),
     };

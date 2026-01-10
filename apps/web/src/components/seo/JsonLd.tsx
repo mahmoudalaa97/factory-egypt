@@ -1,4 +1,4 @@
-import Script from 'next/script';
+import Script from "next/script";
 
 interface OrganizationSchema {
   name: string;
@@ -28,23 +28,23 @@ interface BreadcrumbItem {
 
 export function OrganizationJsonLd({ data }: { data: OrganizationSchema }) {
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
+    "@context": "https://schema.org",
+    "@type": "Organization",
     name: data.name,
     url: data.url,
     logo: data.logo,
     description: data.description,
     address: data.address && {
-      '@type': 'PostalAddress',
+      "@type": "PostalAddress",
       streetAddress: data.address.streetAddress,
       addressLocality: data.address.addressLocality,
       addressCountry: data.address.addressCountry,
     },
     contactPoint: data.contactPoint && {
-      '@type': 'ContactPoint',
+      "@type": "ContactPoint",
       telephone: data.contactPoint.telephone,
       email: data.contactPoint.email,
-      contactType: 'customer service',
+      contactType: "customer service",
     },
     sameAs: data.sameAs,
   };
@@ -60,15 +60,15 @@ export function OrganizationJsonLd({ data }: { data: OrganizationSchema }) {
 
 export function LocalBusinessJsonLd({ data }: { data: LocalBusinessSchema }) {
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
     name: data.name,
     url: data.url,
     image: data.logo,
     description: data.description,
-    priceRange: data.priceRange || '$$',
+    priceRange: data.priceRange || "$$",
     address: data.address && {
-      '@type': 'PostalAddress',
+      "@type": "PostalAddress",
       streetAddress: data.address.streetAddress,
       addressLocality: data.address.addressLocality,
       addressCountry: data.address.addressCountry,
@@ -89,10 +89,10 @@ export function LocalBusinessJsonLd({ data }: { data: LocalBusinessSchema }) {
 
 export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
+      "@type": "ListItem",
       position: index + 1,
       name: item.name,
       item: item.url,

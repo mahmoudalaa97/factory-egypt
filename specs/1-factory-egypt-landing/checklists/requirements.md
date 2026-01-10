@@ -38,25 +38,25 @@
 
 All clarifications resolved on January 8, 2026:
 
-| Question | Decision | Impact |
-|----------|----------|--------|
-| Visual Design | Brand-aligned (Option D) | Use existing Factory Egypt brand materials |
-| Hosting Platform | **Hostinger VPS + PM2** | Self-managed, cost-effective (~$8-12/mo) |
-| Battery Catalog | Category overview (Option B) | General specs with PDF download |
-| Map Provider | Google Maps | Embedded on Contact page |
-| Domain Status | Already owned | DNS configuration only |
-| Initial Admin | admin@admin.com | Super Admin role |
-| Development Approach | MVP First | Core features first, enhancements later |
+| Question             | Decision                     | Impact                                     |
+| -------------------- | ---------------------------- | ------------------------------------------ |
+| Visual Design        | Brand-aligned (Option D)     | Use existing Factory Egypt brand materials |
+| Hosting Platform     | **Hostinger VPS + PM2**      | Self-managed, cost-effective (~$8-12/mo)   |
+| Battery Catalog      | Category overview (Option B) | General specs with PDF download            |
+| Map Provider         | Google Maps                  | Embedded on Contact page                   |
+| Domain Status        | Already owned                | DNS configuration only                     |
+| Initial Admin        | admin@admin.com              | Super Admin role                           |
+| Development Approach | MVP First                    | Core features first, enhancements later    |
 
 ---
 
 ## Validation Summary
 
-| Category | Status | Notes |
-|----------|--------|-------|
-| Content Quality | ✅ Pass | Spec focuses on business needs |
-| Requirement Completeness | ✅ Pass | All clarifications resolved |
-| Feature Readiness | ✅ Pass | Ready for technical planning |
+| Category                 | Status  | Notes                          |
+| ------------------------ | ------- | ------------------------------ |
+| Content Quality          | ✅ Pass | Spec focuses on business needs |
+| Requirement Completeness | ✅ Pass | All clarifications resolved    |
+| Feature Readiness        | ✅ Pass | Ready for technical planning   |
 
 ---
 

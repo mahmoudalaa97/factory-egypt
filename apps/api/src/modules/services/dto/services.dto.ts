@@ -1,59 +1,76 @@
-import { IsString, IsOptional, IsArray, IsEnum, IsInt, Min, MaxLength, MinLength } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import {
+  IsString,
+  IsOptional,
+  IsArray,
+  IsEnum,
+  IsInt,
+  Min,
+  MaxLength,
+  MinLength,
+} from "class-validator";
+import { ApiProperty } from "@nestjs/swagger";
 
 export enum ServiceStatus {
-  DRAFT = 'DRAFT',
-  PUBLISHED = 'PUBLISHED',
+  DRAFT = "DRAFT",
+  PUBLISHED = "PUBLISHED",
 }
 
 export class CreateServiceDto {
   @IsString()
   @MinLength(3)
   @MaxLength(200)
-  @ApiProperty({ description: 'Service title' })
+  @ApiProperty({ description: "Service title" })
   title: string;
 
   @IsOptional()
   @IsString()
-  @ApiProperty({ description: 'URL-friendly slug', required: false })
+  @ApiProperty({ description: "URL-friendly slug", required: false })
   slug?: string;
 
   @IsString()
   @MinLength(50)
-  @ApiProperty({ description: 'Service description' })
+  @ApiProperty({ description: "Service description" })
   description: string;
 
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiProperty({ description: 'List of features/capabilities', required: false })
+  @ApiProperty({
+    description: "List of features/capabilities",
+    required: false,
+  })
   features?: string[];
 
   @IsOptional()
   @IsString()
-  @ApiProperty({ description: 'Icon identifier or URL', required: false })
+  @ApiProperty({ description: "Icon identifier or URL", required: false })
   icon?: string;
 
   @IsOptional()
   @IsString()
-  @ApiProperty({ description: 'Thumbnail image URL', required: false })
+  @ApiProperty({ description: "Thumbnail image URL", required: false })
   thumbnail?: string;
 
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiProperty({ description: 'Gallery image URLs', required: false })
+  @ApiProperty({ description: "Gallery image URLs", required: false })
   images?: string[];
 
   @IsOptional()
   @IsInt()
   @Min(0)
-  @ApiProperty({ description: 'Display order', required: false, default: 0 })
+  @ApiProperty({ description: "Display order", required: false, default: 0 })
   order?: number;
 
   @IsOptional()
   @IsEnum(ServiceStatus)
-  @ApiProperty({ description: 'Publication status', required: false, enum: ServiceStatus, default: ServiceStatus.DRAFT })
+  @ApiProperty({
+    description: "Publication status",
+    required: false,
+    enum: ServiceStatus,
+    default: ServiceStatus.DRAFT,
+  })
   status?: ServiceStatus;
 }
 
@@ -62,50 +79,57 @@ export class UpdateServiceDto {
   @IsString()
   @MinLength(3)
   @MaxLength(200)
-  @ApiProperty({ description: 'Service title', required: false })
+  @ApiProperty({ description: "Service title", required: false })
   title?: string;
 
   @IsOptional()
   @IsString()
-  @ApiProperty({ description: 'URL-friendly slug', required: false })
+  @ApiProperty({ description: "URL-friendly slug", required: false })
   slug?: string;
 
   @IsOptional()
   @IsString()
   @MinLength(50)
-  @ApiProperty({ description: 'Service description', required: false })
+  @ApiProperty({ description: "Service description", required: false })
   description?: string;
 
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiProperty({ description: 'List of features/capabilities', required: false })
+  @ApiProperty({
+    description: "List of features/capabilities",
+    required: false,
+  })
   features?: string[];
 
   @IsOptional()
   @IsString()
-  @ApiProperty({ description: 'Icon identifier or URL', required: false })
+  @ApiProperty({ description: "Icon identifier or URL", required: false })
   icon?: string;
 
   @IsOptional()
   @IsString()
-  @ApiProperty({ description: 'Thumbnail image URL', required: false })
+  @ApiProperty({ description: "Thumbnail image URL", required: false })
   thumbnail?: string;
 
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @ApiProperty({ description: 'Gallery image URLs', required: false })
+  @ApiProperty({ description: "Gallery image URLs", required: false })
   images?: string[];
 
   @IsOptional()
   @IsInt()
   @Min(0)
-  @ApiProperty({ description: 'Display order', required: false })
+  @ApiProperty({ description: "Display order", required: false })
   order?: number;
 
   @IsOptional()
   @IsEnum(ServiceStatus)
-  @ApiProperty({ description: 'Publication status', required: false, enum: ServiceStatus })
+  @ApiProperty({
+    description: "Publication status",
+    required: false,
+    enum: ServiceStatus,
+  })
   status?: ServiceStatus;
 }

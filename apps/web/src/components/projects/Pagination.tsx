@@ -1,14 +1,17 @@
-'use client';
+"use client";
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { useRouter, useSearchParams } from "next/navigation";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
 }
 
-export default function Pagination({ currentPage, totalPages }: PaginationProps) {
+export default function Pagination({
+  currentPage,
+  totalPages,
+}: PaginationProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -16,7 +19,7 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
 
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams.toString());
-    params.set('page', page.toString());
+    params.set("page", page.toString());
     router.push(`/projects?${params.toString()}`);
   };
 
@@ -37,8 +40,8 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
           onClick={() => handlePageChange(page)}
           className={`px-4 py-2 rounded-md font-medium transition-colors ${
             page === currentPage
-              ? 'bg-primary-600 text-white'
-              : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+              ? "bg-primary-600 text-white"
+              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
           }`}
         >
           {page}

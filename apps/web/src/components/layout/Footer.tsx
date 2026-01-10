@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 import {
   FaPhone,
   FaEnvelope,
@@ -6,21 +6,19 @@ import {
   FaLinkedin,
   FaFacebook,
   FaTwitter,
-} from 'react-icons/fa';
+} from "react-icons/fa";
 
 const navigation = {
-  services: [
-    { name: 'All Services', href: '/services' },
-  ],
+  services: [{ name: "All Services", href: "/services" }],
   company: [
-    { name: 'About Us', href: '/about' },
-    { name: 'Projects', href: '/projects' },
-    { name: 'Contact', href: '/contact' },
+    { name: "About Us", href: "/about" },
+    { name: "Projects", href: "/projects" },
+    { name: "Contact", href: "/contact" },
   ],
   social: [
-    { name: 'LinkedIn', href: '#', icon: FaLinkedin },
-    { name: 'Facebook', href: '#', icon: FaFacebook },
-    { name: 'Twitter', href: '#', icon: FaTwitter },
+    { name: "LinkedIn", href: "#", icon: FaLinkedin },
+    { name: "Facebook", href: "#", icon: FaFacebook },
+    { name: "Twitter", href: "#", icon: FaTwitter },
   ],
 };
 
@@ -37,11 +35,13 @@ export default function Footer() {
               <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-xl">FE</span>
               </div>
-              <span className="text-xl font-bold text-white">Factory Egypt</span>
+              <span className="text-xl font-bold text-white">
+                Factory Egypt
+              </span>
             </div>
             <p className="text-gray-400 mb-6 max-w-md">
-              Leading provider of industrial solutions and engineering services in Egypt.
-              Delivering excellence and innovation since 2016.
+              Leading provider of industrial solutions and engineering services
+              in Egypt. Delivering excellence and innovation since 2016.
             </p>
 
             {/* Contact Info */}

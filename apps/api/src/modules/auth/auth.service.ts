@@ -1,10 +1,19 @@
-import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { UserService } from '../users/users.service';
-import * as bcrypt from 'bcryptjs';
-import { RegisterDto, LoginDto, ForgotPasswordDto, ResetPasswordDto } from './dto/auth.dto';
-import { PrismaService } from '../../common/prisma.service';
-import { randomBytes } from 'crypto';
+import {
+  Injectable,
+  UnauthorizedException,
+  BadRequestException,
+} from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { UserService } from "../users/users.service";
+import * as bcrypt from "bcryptjs";
+import {
+  RegisterDto,
+  LoginDto,
+  ForgotPasswordDto,
+  ResetPasswordDto,
+} from "./dto/auth.dto";
+import { PrismaService } from "../../common/prisma.service";
+import { randomBytes } from "crypto";
 
 @Injectable()
 export class AuthService {
@@ -16,13 +25,13 @@ export class AuthService {
 
   async register(registerDto: RegisterDto) {
     const { email, password, name } = registerDto;
-    
+
     // Check if user already exists
     const existingUser = await this.prismaService.user.findUnique({
-      where: { email }
+      where: { email },
     });
     if (existingUser) {
-      throw new BadRequestException('User with this email already exists');
+      throw new BadRequestException("User with this email already exists");
     }
 
     // Hash password
@@ -34,7 +43,7 @@ export class AuthService {
         email,
         password: hashedPassword,
         name,
-        role: 'ADMIN',
+        role: "ADMIN",
       },
     });
 
@@ -50,23 +59,23 @@ export class AuthService {
 
   async login(loginDto: LoginDto) {
     const { email, password } = loginDto;
-    
+
     // Find user
     const user = await this.prismaService.user.findUnique({
-      where: { email }
+      where: { email },
     });
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException("Invalid credentials");
     }
 
     // Check password
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException("Invalid credentials");
     }
 
     if (!user.isActive) {
-      throw new UnauthorizedException('Account is deactivated');
+      throw new UnauthorizedException("Account is deactivated");
     }
 
     // Update last login
@@ -93,9 +102,9 @@ export class AuthService {
 
   async validateUser(email: string, password: string): Promise<any> {
     const user = await this.prismaService.user.findUnique({
-      where: { email }
+      where: { email },
     });
-    if (user && await bcrypt.compare(password, user.password)) {
+    if (user && (await bcrypt.compare(password, user.password))) {
       const { password: _, ...result } = user;
       return result;
     }
@@ -104,15 +113,15 @@ export class AuthService {
 
   async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
     const { email } = forgotPasswordDto;
-    
+
     const user = await this.prismaService.user.findUnique({
-      where: { email }
+      where: { email },
     });
 
     // Always return success to prevent email enumeration
     // In production, send email with reset token
     if (user) {
-      const resetToken = randomBytes(32).toString('hex');
+      const resetToken = randomBytes(32).toString("hex");
       const resetTokenExpiry = new Date(Date.now() + 3600000); // 1 hour
 
       // In a real implementation, store this token in the database or cache
@@ -121,17 +130,18 @@ export class AuthService {
     }
 
     return {
-      message: 'If an account with this email exists, a password reset link has been sent.',
+      message:
+        "If an account with this email exists, a password reset link has been sent.",
     };
   }
 
   async resetPassword(resetPasswordDto: ResetPasswordDto) {
     const { token, password } = resetPasswordDto;
-    
+
     // In production, validate token from database/cache
     // For now, we'll implement a simple token check
     if (!token || token.length !== 64) {
-      throw new BadRequestException('Invalid or expired reset token');
+      throw new BadRequestException("Invalid or expired reset token");
     }
 
     // Hash new password
@@ -140,7 +150,7 @@ export class AuthService {
     // In real implementation, find user by reset token
     // For now, just return success (would need DB schema update for reset tokens)
     return {
-      message: 'Password has been reset successfully',
+      message: "Password has been reset successfully",
     };
   }
 }

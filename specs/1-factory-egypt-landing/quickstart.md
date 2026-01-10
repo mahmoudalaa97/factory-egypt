@@ -9,12 +9,12 @@
 
 Ensure you have the following installed:
 
-| Tool | Version | Check Command |
-|------|---------|---------------|
-| Node.js | 20.x LTS | `node --version` |
-| PNPM | 8.x | `pnpm --version` |
-| PostgreSQL | 15.x | `psql --version` |
-| Git | 2.x | `git --version` |
+| Tool       | Version  | Check Command    |
+| ---------- | -------- | ---------------- |
+| Node.js    | 20.x LTS | `node --version` |
+| PNPM       | 8.x      | `pnpm --version` |
+| PostgreSQL | 15.x     | `psql --version` |
+| Git        | 2.x      | `git --version`  |
 
 ### Install PNPM (if not installed)
 
@@ -103,12 +103,12 @@ pnpm dev --filter=admin
 
 ### 6. Access Applications
 
-| Application | URL | Credentials |
-|-------------|-----|-------------|
-| Public Website | http://localhost:3000 | N/A |
-| Admin Dashboard | http://localhost:3002 | admin@admin.com / Admin123! |
-| API | http://localhost:3001 | N/A |
-| API Docs | http://localhost:3001/api | N/A |
+| Application     | URL                       | Credentials                 |
+| --------------- | ------------------------- | --------------------------- |
+| Public Website  | http://localhost:3000     | N/A                         |
+| Admin Dashboard | http://localhost:3002     | admin@admin.com / Admin123! |
+| API             | http://localhost:3001     | N/A                         |
+| API Docs        | http://localhost:3001/api | N/A                         |
 
 ---
 
@@ -267,20 +267,20 @@ pnpm db:generate
 
 ### Required for Development
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://...` |
-| `JWT_SECRET` | Secret for JWT tokens | Random 32+ chars |
-| `NEXT_PUBLIC_API_URL` | API base URL | `http://localhost:3001` |
+| Variable              | Description                  | Example                 |
+| --------------------- | ---------------------------- | ----------------------- |
+| `DATABASE_URL`        | PostgreSQL connection string | `postgresql://...`      |
+| `JWT_SECRET`          | Secret for JWT tokens        | Random 32+ chars        |
+| `NEXT_PUBLIC_API_URL` | API base URL                 | `http://localhost:3001` |
 
 ### Optional (for full features)
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `SENDGRID_API_KEY` | For email sending | Mock in dev |
-| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | For maps | Shows placeholder |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | For analytics | Disabled |
-| `RECAPTCHA_SECRET_KEY` | For form protection | Disabled |
+| Variable                          | Description         | Default           |
+| --------------------------------- | ------------------- | ----------------- |
+| `SENDGRID_API_KEY`                | For email sending   | Mock in dev       |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | For maps            | Shows placeholder |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`   | For analytics       | Disabled          |
+| `RECAPTCHA_SECRET_KEY`            | For form protection | Disabled          |
 
 ---
 

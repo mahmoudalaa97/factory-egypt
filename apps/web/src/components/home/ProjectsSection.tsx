@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import Image from 'next/image';
-import { FaArrowRight } from 'react-icons/fa';
+import Link from "next/link";
+import Image from "next/image";
+import { FaArrowRight } from "react-icons/fa";
 
 interface Project {
   id: string;
@@ -27,7 +27,8 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
         <div className="text-center mb-12">
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-subtitle">
-            Showcasing our expertise in delivering exceptional industrial solutions
+            Showcasing our expertise in delivering exceptional industrial
+            solutions
           </p>
         </div>
 
@@ -48,7 +49,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                   />
                 </div>
               )}
-              
+
               <div className="p-6">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-xl font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">
@@ -60,7 +61,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                     </span>
                   )}
                 </div>
-                
+
                 <p className="text-gray-600 line-clamp-2 mb-4">
                   {project.description}
                 </p>

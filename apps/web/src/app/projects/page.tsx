@@ -1,13 +1,14 @@
-import { Metadata } from 'next';
-import { Suspense } from 'react';
-import ProjectCard from '../../components/projects/ProjectCard';
-import ProjectsFilter from '../../components/projects/ProjectsFilter';
-import Pagination from '../../components/projects/Pagination';
-import { publicApi } from '../../lib/api';
+import { Metadata } from "next";
+import { Suspense } from "react";
+import ProjectCard from "../../components/projects/ProjectCard";
+import ProjectsFilter from "../../components/projects/ProjectsFilter";
+import Pagination from "../../components/projects/Pagination";
+import { publicApi } from "../../lib/api";
 
 export const metadata: Metadata = {
-  title: 'Our Projects',
-  description: 'Explore our portfolio of successful industrial projects across Egypt',
+  title: "Our Projects",
+  description:
+    "Explore our portfolio of successful industrial projects across Egypt",
 };
 
 interface ProjectsPageProps {
@@ -18,7 +19,11 @@ interface ProjectsPageProps {
   };
 }
 
-async function getProjects(params: { page?: number; service?: string; year?: number }) {
+async function getProjects(params: {
+  page?: number;
+  service?: string;
+  year?: number;
+}) {
   try {
     const response = await publicApi.getProjects({
       page: params.page || 1,
@@ -31,7 +36,7 @@ async function getProjects(params: { page?: number; service?: string; year?: num
       pagination: response.pagination || { page: 1, totalPages: 1, total: 0 },
     };
   } catch (error) {
-    console.error('Error fetching projects:', error);
+    console.error("Error fetching projects:", error);
     return {
       projects: [],
       pagination: { page: 1, totalPages: 1, total: 0 },
@@ -48,8 +53,10 @@ async function getServices() {
   }
 }
 
-export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
-  const page = parseInt(searchParams.page || '1');
+export default async function ProjectsPage({
+  searchParams,
+}: ProjectsPageProps) {
+  const page = parseInt(searchParams.page || "1");
   const service = searchParams.service;
   const year = searchParams.year ? parseInt(searchParams.year) : undefined;
 
@@ -63,9 +70,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
       {/* Header */}
       <section className="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20">
         <div className="container-custom text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            Our Projects
-          </h1>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">Our Projects</h1>
           <p className="text-xl text-primary-100 max-w-2xl mx-auto">
             Discover our portfolio of successful industrial solutions
           </p>

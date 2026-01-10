@@ -1,7 +1,11 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
-import { CreateContactDto, UpdateContactDto, ContactStatus } from './dto/contact.dto';
-import { Request } from 'express';
+import { Injectable } from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
+import {
+  CreateContactDto,
+  UpdateContactDto,
+  ContactStatus,
+} from "./dto/contact.dto";
+import { Request } from "express";
 
 @Injectable()
 export class ContactService {
@@ -16,7 +20,7 @@ export class ContactService {
     const submission = await this.prisma.contactSubmission.create({
       data: {
         ...data,
-        status: 'NEW',
+        status: "NEW",
         ipAddress,
       },
     });
@@ -26,7 +30,7 @@ export class ContactService {
 
     return {
       success: true,
-      message: 'Thank you for your message. We will get back to you soon.',
+      message: "Thank you for your message. We will get back to you soon.",
       data: submission,
     };
   }
@@ -40,7 +44,7 @@ export class ContactService {
         where,
         skip,
         take: limit,
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
       }),
       this.prisma.contactSubmission.count({ where }),
     ]);
@@ -65,7 +69,7 @@ export class ContactService {
   async updateStatus(id: string, updateContactDto: UpdateContactDto) {
     const updateData: any = {};
 
-    if (updateContactDto.status === 'READ') {
+    if (updateContactDto.status === "READ") {
       updateData.readAt = new Date();
     }
 
@@ -80,11 +84,11 @@ export class ContactService {
 
   async exportToCSV(status?: ContactStatus, from?: Date, to?: Date) {
     const where: any = {};
-    
+
     if (status) {
       where.status = status;
     }
-    
+
     if (from || to) {
       where.createdAt = {};
       if (from) {
@@ -97,31 +101,40 @@ export class ContactService {
 
     const submissions = await this.prisma.contactSubmission.findMany({
       where,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
     });
 
     // Convert to CSV
-    const headers = ['ID', 'Name', 'Email', 'Phone', 'Company', 'Subject', 'Status', 'Created At'];
+    const headers = [
+      "ID",
+      "Name",
+      "Email",
+      "Phone",
+      "Company",
+      "Subject",
+      "Status",
+      "Created At",
+    ];
     const rows = submissions.map((s) => [
       s.id,
       s.name,
       s.email,
-      s.phone || '',
-      s.company || '',
+      s.phone || "",
+      s.company || "",
       s.subject,
       s.status,
       s.createdAt.toISOString(),
     ]);
 
     const csv = [
-      headers.join(','),
-      ...rows.map((row) => row.map((cell) => `"${cell}"`).join(',')),
-    ].join('\n');
+      headers.join(","),
+      ...rows.map((row) => row.map((cell) => `"${cell}"`).join(",")),
+    ].join("\n");
 
     return {
       data: csv,
       filename: `contact-submissions-${Date.now()}.csv`,
-      contentType: 'text/csv',
+      contentType: "text/csv",
     };
   }
 }

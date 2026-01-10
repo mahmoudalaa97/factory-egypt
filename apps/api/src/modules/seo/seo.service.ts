@@ -1,6 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
-import { UpdateSeoDto } from './dto/seo.dto';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
+import { UpdateSeoDto } from "./dto/seo.dto";
 
 @Injectable()
 export class SeoService {
@@ -8,7 +8,7 @@ export class SeoService {
 
   async findAll() {
     return this.prisma.seoSettings.findMany({
-      orderBy: { page: 'asc' },
+      orderBy: { page: "asc" },
     });
   }
 
@@ -21,8 +21,9 @@ export class SeoService {
       // Return default SEO settings
       return {
         page,
-        metaTitle: 'Factory Egypt - Supplies & Industrial Services',
-        metaDescription: 'Factory Egypt provides electromechanical services including fire fighting, pipelines, fabrication, engineering solutions, and vehicle batteries.',
+        metaTitle: "Factory Egypt - Supplies & Industrial Services",
+        metaDescription:
+          "Factory Egypt provides electromechanical services including fire fighting, pipelines, fabrication, engineering solutions, and vehicle batteries.",
         ogImage: null,
         keywords: [],
       };

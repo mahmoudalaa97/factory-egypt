@@ -1,5 +1,5 @@
-import { Injectable, ConflictException } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
+import { Injectable, ConflictException } from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
 
 @Injectable()
 export class UserService {
@@ -46,7 +46,7 @@ export class UserService {
     // Check if user already exists
     const existingUser = await this.findByEmail(userData.email);
     if (existingUser) {
-      throw new ConflictException('User already exists');
+      throw new ConflictException("User already exists");
     }
 
     return this.prisma.user.create({

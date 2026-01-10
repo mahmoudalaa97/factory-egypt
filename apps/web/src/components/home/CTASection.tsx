@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { FaEnvelope, FaPhone } from 'react-icons/fa';
+import Link from "next/link";
+import { FaEnvelope, FaPhone } from "react-icons/fa";
 
 export default function CTASection() {
   return (
@@ -9,9 +9,10 @@ export default function CTASection() {
           Ready to Start Your Project?
         </h2>
         <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-          Contact us today to discuss your industrial solutions needs and discover how we can help bring your vision to life.
+          Contact us today to discuss your industrial solutions needs and
+          discover how we can help bring your vision to life.
         </p>
-        
+
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/contact"
@@ -20,7 +21,7 @@ export default function CTASection() {
             <FaEnvelope className="mr-2" />
             Get in Touch
           </Link>
-          
+
           <a
             href="tel:+201234567890"
             className="inline-flex items-center px-8 py-4 bg-primary-500 text-white font-semibold rounded-lg hover:bg-primary-400 transition-colors border-2 border-white"

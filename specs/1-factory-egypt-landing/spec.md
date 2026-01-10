@@ -20,11 +20,11 @@ A multi-page corporate website for Factory Egypt featuring a public-facing landi
 
 ### Target Users
 
-| User Type | Description | Primary Goals |
-|-----------|-------------|---------------|
-| Visitors | Potential clients, partners, and consultants seeking electromechanical services | Learn about services, view past projects, contact the company |
-| Admin Staff | Factory Egypt employees managing website content | Update content, add projects, manage inquiries |
-| Super Admin | IT administrator or business owner | Manage users, configure settings, oversee all content |
+| User Type   | Description                                                                     | Primary Goals                                                 |
+| ----------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Visitors    | Potential clients, partners, and consultants seeking electromechanical services | Learn about services, view past projects, contact the company |
+| Admin Staff | Factory Egypt employees managing website content                                | Update content, add projects, manage inquiries                |
+| Super Admin | IT administrator or business owner                                              | Manage users, configure settings, oversee all content         |
 
 ---
 
@@ -35,11 +35,13 @@ A multi-page corporate website for Factory Egypt featuring a public-facing landi
 The website design will follow Factory Egypt's existing brand guidelines to ensure consistency with other company materials.
 
 **Brand Elements to Extract:**
+
 - Primary and secondary colors from company logo/materials
 - Typography preferences from existing documents
 - Logo variations (full, icon, light/dark backgrounds)
 
 **Design Principles:**
+
 - Professional industrial aesthetic appropriate for B2B clients
 - Clean layouts emphasizing services and project imagery
 - Trust-building elements (client logos, certifications, milestones)
@@ -244,30 +246,25 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
   - Manage featured projects selection
   - Update client logos
   - Edit milestone entries
-  
 - **Services Management**:
   - Add/edit/delete service categories
   - Manage service descriptions and bullet points
   - Upload and organize service images
-  
 - **Projects Management**:
   - Create new projects with all details
   - Upload multiple images per project
   - Assign service categories
   - Set publish status (draft/published)
   - Archive old projects
-  
 - **About Page Management**:
   - Edit company description and history
   - Update vision/mission statements
   - Manage milestones
-  
 - **Contact Management**:
   - View all form submissions
   - Mark as read/unread/archived
   - Export submissions (CSV/Excel)
   - Update contact information
-  
 - **SEO Management**:
   - Edit page meta titles and descriptions
   - Manage URL slugs
@@ -323,18 +320,21 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 ### Infrastructure & Hosting
 
 **Platform**: Hostinger VPS
+
 - Single VPS server hosting all applications
 - PM2 process manager for Node.js applications
 - PostgreSQL database (self-hosted on VPS)
 - Local file storage with Nginx serving static files
 
 **Third-Party Services**:
+
 - Google Maps API (embedded location map)
 - Google Analytics 4 (visitor analytics)
 - Google reCAPTCHA v3 (form spam protection)
 - SendGrid/Resend (transactional emails)
 
 **Deployment**:
+
 - PM2 for process management and zero-downtime deployments
 - Nginx as reverse proxy and static file server
 - CI/CD via GitHub Actions (SSH deployment)
@@ -344,16 +344,16 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 
 ## Success Criteria
 
-| Criterion | Target | Measurement Method |
-|-----------|--------|-------------------|
-| Page Load Time | Under 3 seconds | User-perceived load time testing |
-| Mobile Usability | Score 90+ | Industry-standard mobile testing |
-| SEO Readiness | All pages indexed | Search engine visibility check |
-| Content Updates | Admin can update within 5 minutes | Task completion timing |
-| Contact Form Completion | Under 2 minutes | User task testing |
-| Visitor Engagement | Average 3+ pages per visit | Analytics after launch |
-| Inquiry Conversion | 5%+ of visitors contact | Analytics after launch |
-| Admin Satisfaction | Staff can manage without tech support | User feedback survey |
+| Criterion               | Target                                | Measurement Method               |
+| ----------------------- | ------------------------------------- | -------------------------------- |
+| Page Load Time          | Under 3 seconds                       | User-perceived load time testing |
+| Mobile Usability        | Score 90+                             | Industry-standard mobile testing |
+| SEO Readiness           | All pages indexed                     | Search engine visibility check   |
+| Content Updates         | Admin can update within 5 minutes     | Task completion timing           |
+| Contact Form Completion | Under 2 minutes                       | User task testing                |
+| Visitor Engagement      | Average 3+ pages per visit            | Analytics after launch           |
+| Inquiry Conversion      | 5%+ of visitors contact               | Analytics after launch           |
+| Admin Satisfaction      | Staff can manage without tech support | User feedback survey             |
 
 ---
 
@@ -478,6 +478,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 ## MVP Scope (Phase 1 - Quick Launch)
 
 **Included in Initial Release:**
+
 - ✅ All 5 public pages (Home, Services, Projects, About, Contact)
 - ✅ Contact form with email notifications
 - ✅ Google Maps embed on Contact page
@@ -490,6 +491,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 - ✅ Google Analytics integration
 
 **Deferred to Phase 2 (Enhancements):**
+
 - 🔄 Advanced SEO management dashboard
 - 🔄 Image cropping/editing in admin
 - 🔄 Bulk media operations
@@ -530,6 +532,7 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 ## Initial Setup Data
 
 **First Admin User**:
+
 - Email: admin@admin.com
 - Role: Super Admin
 - Password: Set during first deployment (force change on first login)
@@ -538,19 +541,20 @@ The website design will follow Factory Egypt's existing brand guidelines to ensu
 
 ## Risks & Mitigations
 
-| Risk | Impact | Likelihood | Mitigation |
-|------|--------|------------|------------|
-| Delayed content/images from client | Medium | Medium | Start with placeholder content; provide content checklist early |
-| Staff unfamiliar with CMS | Medium | Medium | Create user guides; provide training session |
-| SEO takes time to show results | Low | High | Set realistic expectations; implement analytics from day one |
-| High-resolution images affect performance | Medium | Medium | Implement automatic image optimization |
-| Contact form spam | Low | High | Implement CAPTCHA and rate limiting |
+| Risk                                      | Impact | Likelihood | Mitigation                                                      |
+| ----------------------------------------- | ------ | ---------- | --------------------------------------------------------------- |
+| Delayed content/images from client        | Medium | Medium     | Start with placeholder content; provide content checklist early |
+| Staff unfamiliar with CMS                 | Medium | Medium     | Create user guides; provide training session                    |
+| SEO takes time to show results            | Low    | High       | Set realistic expectations; implement analytics from day one    |
+| High-resolution images affect performance | Medium | Medium     | Implement automatic image optimization                          |
+| Contact form spam                         | Low    | High       | Implement CAPTCHA and rate limiting                             |
 
 ---
 
 ## Open Questions
 
 None - All requirements clarified and confirmed:
+
 - ✅ Design: Brand-aligned using existing Factory Egypt materials
 - ✅ Hosting: **Hostinger VPS with PM2** (self-managed)
 - ✅ Maps: Google Maps embed
@@ -572,6 +576,7 @@ Email: info@factoryegypt.com
 LinkedIn: linkedin.com/company/factoryegypt
 
 **Services:**
+
 1. Fire Fighting & Alarm Systems
 2. Pipe Lines
 3. Fabrication & Maintenance
@@ -579,6 +584,7 @@ LinkedIn: linkedin.com/company/factoryegypt
 5. Vehicle Batteries
 
 **Key Clients:**
+
 - Pepsi
 - Henkel
 - Coca Cola

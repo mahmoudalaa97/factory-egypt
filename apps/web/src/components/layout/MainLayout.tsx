@@ -1,5 +1,5 @@
-import Header from './Header';
-import Footer from './Footer';
+import Header from "./Header";
+import Footer from "./Footer";
 
 export default function MainLayout({
   children,
@@ -9,9 +9,7 @@ export default function MainLayout({
   return (
     <>
       <Header />
-      <main className="pt-20 flex-1">
-        {children}
-      </main>
+      <main className="pt-20 flex-1">{children}</main>
       <Footer />
     </>
   );

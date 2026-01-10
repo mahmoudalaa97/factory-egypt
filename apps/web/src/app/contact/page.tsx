@@ -1,10 +1,16 @@
-import { Metadata } from 'next';
-import ContactForm from '../../components/contact/ContactForm';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
+import { Metadata } from "next";
+import ContactForm from "../../components/contact/ContactForm";
+import {
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaLinkedin,
+} from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with Factory Egypt - we\'re here to answer your questions and discuss your industrial solutions needs',
+  title: "Contact Us",
+  description:
+    "Get in touch with Factory Egypt - we're here to answer your questions and discuss your industrial solutions needs",
 };
 
 export default function ContactPage() {
@@ -13,9 +19,7 @@ export default function ContactPage() {
       {/* Header */}
       <section className="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20">
         <div className="container-custom text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            Contact Us
-          </h1>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">Contact Us</h1>
           <p className="text-xl text-primary-100 max-w-2xl mx-auto">
             Let's discuss how we can help bring your industrial project to life
           </p>
@@ -32,8 +36,8 @@ export default function ContactPage() {
                 Get in Touch
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                Have a question or want to discuss a project? Fill out the form and our team
-                will get back to you within 24 hours.
+                Have a question or want to discuss a project? Fill out the form
+                and our team will get back to you within 24 hours.
               </p>
 
               {/* Contact Details */}
@@ -43,8 +47,13 @@ export default function ContactPage() {
                     <FaPhone className="text-primary-600" />
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">Phone</h3>
-                    <a href="tel:+201234567890" className="text-gray-600 hover:text-primary-600">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      Phone
+                    </h3>
+                    <a
+                      href="tel:+201234567890"
+                      className="text-gray-600 hover:text-primary-600"
+                    >
                       +20 123 456 7890
                     </a>
                   </div>
@@ -55,8 +64,13 @@ export default function ContactPage() {
                     <FaEnvelope className="text-primary-600" />
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">Email</h3>
-                    <a href="mailto:info@factory-egypt.com" className="text-gray-600 hover:text-primary-600">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      Email
+                    </h3>
+                    <a
+                      href="mailto:info@factory-egypt.com"
+                      className="text-gray-600 hover:text-primary-600"
+                    >
                       info@factory-egypt.com
                     </a>
                   </div>
@@ -67,10 +81,10 @@ export default function ContactPage() {
                     <FaMapMarkerAlt className="text-primary-600" />
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">Location</h3>
-                    <p className="text-gray-600">
-                      Cairo, Egypt
-                    </p>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      Location
+                    </h3>
+                    <p className="text-gray-600">Cairo, Egypt</p>
                   </div>
                 </div>
 
@@ -79,7 +93,9 @@ export default function ContactPage() {
                     <FaLinkedin className="text-primary-600" />
                   </div>
                   <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">LinkedIn</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      LinkedIn
+                    </h3>
                     <a
                       href="https://linkedin.com"
                       target="_blank"
@@ -94,7 +110,9 @@ export default function ContactPage() {
 
               {/* Business Hours */}
               <div className="mt-8 p-6 bg-gray-50 rounded-lg">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Business Hours</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                  Business Hours
+                </h3>
                 <div className="space-y-2 text-gray-600">
                   <p>Sunday - Thursday: 9:00 AM - 5:00 PM</p>
                   <p>Friday - Saturday: Closed</p>

@@ -14,6 +14,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "test": "turbo run test",
     "clean": "turbo run clean",
+    "dev:apps": "turbo dev --filter=@factory-egypt/web --filter=@factory-egypt/admin --filter=@factory-egypt/api --concurrency=3",
     "db:generate": "pnpm --filter database db:generate",
     "db:migrate": "pnpm --filter database db:migrate",
     "db:migrate:dev": "pnpm --filter database db:migrate:dev",

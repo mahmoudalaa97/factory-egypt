@@ -1,6 +1,6 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
-import { CreateProjectDto, UpdateProjectDto } from './dto/projects.dto';
+import { Injectable, NotFoundException } from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
+import { CreateProjectDto, UpdateProjectDto } from "./dto/projects.dto";
 
 @Injectable()
 export class ProjectsService {
@@ -9,12 +9,12 @@ export class ProjectsService {
   async findAll(page = 1, limit = 12, serviceSlug?: string, year?: number) {
     const skip = (page - 1) * limit;
 
-    const where: any = { status: 'PUBLISHED' } as any;
-    
+    const where: any = { status: "PUBLISHED" } as any;
+
     if (serviceSlug) {
       where.services = { some: { slug: serviceSlug } };
     }
-    
+
     if (year) {
       where.year = year;
     }
@@ -24,7 +24,7 @@ export class ProjectsService {
         where,
         skip,
         take: limit,
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
         include: {
           services: {
             select: {
@@ -67,8 +67,8 @@ export class ProjectsService {
       throw new NotFoundException(`Project with slug "${slug}" not found`);
     }
 
-    if (project.status !== 'PUBLISHED') {
-      throw new NotFoundException('Project not found');
+    if (project.status !== "PUBLISHED") {
+      throw new NotFoundException("Project not found");
     }
 
     return project;
@@ -90,11 +90,11 @@ export class ProjectsService {
   }
 
   async findAllAdmin(status?: string) {
-    const where = status ? { status } as any : undefined;
+    const where = status ? ({ status } as any) : undefined;
 
     return this.prisma.project.findMany({
       where,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       include: {
         services: {
           select: {
@@ -120,7 +120,7 @@ export class ProjectsService {
         slug,
         year: data.year,
         featured: data.featured || false,
-        status: data.status || 'DRAFT',
+        status: data.status || "DRAFT",
         services: serviceIds
           ? {
               connect: serviceIds.map((id) => ({ id })),
@@ -170,7 +170,7 @@ export class ProjectsService {
 
     return this.prisma.project.update({
       where: { id },
-      data: { status: 'ARCHIVED' },
+      data: { status: "ARCHIVED" },
     });
   }
 
@@ -185,9 +185,9 @@ export class ProjectsService {
   private generateSlug(title: string): string {
     return title
       .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '') // Remove special characters
-      .replace(/\s+/g, '-') // Replace spaces with hyphens
-      .replace(/-+/g, '-') // Remove multiple hyphens
+      .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
+      .replace(/\s+/g, "-") // Replace spaces with hyphens
+      .replace(/-+/g, "-") // Remove multiple hyphens
       .trim();
   }
 }

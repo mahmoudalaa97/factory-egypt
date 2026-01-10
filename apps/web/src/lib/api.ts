@@ -1,13 +1,13 @@
-import axios from 'axios';
+import axios from "axios";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 // Create axios instance with default config
 export const api = axios.create({
   baseURL: `${API_URL}/api`,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -15,16 +15,16 @@ export const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.error('API Error:', error.response?.data || error.message);
+    console.error("API Error:", error.response?.data || error.message);
     return Promise.reject(error);
-  }
+  },
 );
 
 // API methods for public endpoints
 export const publicApi = {
   // Services
   getServices: async () => {
-    const { data } = await api.get('/services');
+    const { data } = await api.get("/services");
     return data;
   },
   getServiceBySlug: async (slug: string) => {
@@ -33,8 +33,13 @@ export const publicApi = {
   },
 
   // Projects
-  getProjects: async (params?: { page?: number; limit?: number; service?: string; year?: number }) => {
-    const { data } = await api.get('/projects', { params });
+  getProjects: async (params?: {
+    page?: number;
+    limit?: number;
+    service?: string;
+    year?: number;
+  }) => {
+    const { data } = await api.get("/projects", { params });
     return data;
   },
   getProjectBySlug: async (slug: string) => {
@@ -48,11 +53,11 @@ export const publicApi = {
     return data;
   },
   getMilestones: async () => {
-    const { data } = await api.get('/content/milestones');
+    const { data } = await api.get("/content/milestones");
     return data;
   },
   getClients: async () => {
-    const { data } = await api.get('/content/clients');
+    const { data } = await api.get("/content/clients");
     return data;
   },
 
@@ -65,13 +70,13 @@ export const publicApi = {
     message: string;
     recaptchaToken: string;
   }) => {
-    const { data } = await api.post('/contact', formData);
+    const { data } = await api.post("/contact", formData);
     return data;
   },
 
   // SEO
   getSeoSettings: async (page?: string) => {
-    const { data } = await api.get('/seo', { params: { page } });
+    const { data } = await api.get("/seo", { params: { page } });
     return data;
   },
 };

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export default function Error({
   error,
@@ -10,7 +10,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error('Error:', error);
+    console.error("Error:", error);
   }, [error]);
 
   return (
@@ -32,19 +32,16 @@ export default function Error({
             />
           </svg>
         </div>
-        
+
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
           Something went wrong
         </h2>
-        
+
         <p className="text-gray-600 mb-6">
-          {error.message || 'An unexpected error occurred. Please try again.'}
+          {error.message || "An unexpected error occurred. Please try again."}
         </p>
-        
-        <button
-          onClick={reset}
-          className="btn-primary"
-        >
+
+        <button onClick={reset} className="btn-primary">
           Try again
         </button>
       </div>

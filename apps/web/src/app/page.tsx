@@ -1,15 +1,16 @@
-import { Metadata } from 'next';
-import HeroSection from '../components/home/HeroSection';
-import ServicesSection from '../components/home/ServicesSection';
-import ProjectsSection from '../components/home/ProjectsSection';
-import ClientsSection from '../components/home/ClientsSection';
-import MilestonesSection from '../components/home/MilestonesSection';
-import CTASection from '../components/home/CTASection';
-import { publicApi } from '../lib/api';
+import { Metadata } from "next";
+import HeroSection from "../components/home/HeroSection";
+import ServicesSection from "../components/home/ServicesSection";
+import ProjectsSection from "../components/home/ProjectsSection";
+import ClientsSection from "../components/home/ClientsSection";
+import MilestonesSection from "../components/home/MilestonesSection";
+import CTASection from "../components/home/CTASection";
+import { publicApi } from "../lib/api";
 
 export const metadata: Metadata = {
-  title: 'Home',
-  description: 'Factory Egypt - Leading provider of industrial solutions and engineering services in Egypt',
+  title: "Home",
+  description:
+    "Factory Egypt - Leading provider of industrial solutions and engineering services in Egypt",
 };
 
 async function getHomeData() {
@@ -28,7 +29,7 @@ async function getHomeData() {
       milestones: milestones.data || [],
     };
   } catch (error) {
-    console.error('Error fetching home data:', error);
+    console.error("Error fetching home data:", error);
     return {
       services: [],
       projects: [],
@@ -44,15 +45,15 @@ export default async function HomePage() {
   return (
     <div>
       <HeroSection />
-      
+
       {services.length > 0 && <ServicesSection services={services} />}
-      
+
       {projects.length > 0 && <ProjectsSection projects={projects} />}
-      
+
       {clients.length > 0 && <ClientsSection clients={clients} />}
-      
+
       {milestones.length > 0 && <MilestonesSection milestones={milestones} />}
-      
+
       <CTASection />
     </div>
   );

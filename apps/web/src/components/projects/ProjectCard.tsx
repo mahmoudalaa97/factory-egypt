@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { FaArrowRight } from 'react-icons/fa';
+import Link from "next/link";
+import Image from "next/image";
+import { FaArrowRight } from "react-icons/fa";
 
 interface ProjectCardProps {
   project: {
@@ -15,10 +15,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="card group"
-    >
+    <Link href={`/projects/${project.slug}`} className="card group">
       {project.thumbnail && (
         <div className="relative h-64 overflow-hidden">
           <Image
@@ -29,7 +26,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           />
         </div>
       )}
-      
+
       <div className="p-6">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-xl font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">
@@ -41,10 +38,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </span>
           )}
         </div>
-        
-        <p className="text-gray-600 line-clamp-2 mb-4">
-          {project.description}
-        </p>
+
+        <p className="text-gray-600 line-clamp-2 mb-4">{project.description}</p>
 
         <div className="inline-flex items-center text-primary-600 font-medium group-hover:translate-x-1 transition-transform">
           View project <FaArrowRight className="ml-2" />

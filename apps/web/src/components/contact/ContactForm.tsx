@@ -1,20 +1,24 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { publicApi } from '../../lib/api';
+import { useState } from "react";
+import { publicApi } from "../../lib/api";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    message: '',
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    message: "",
   });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -23,29 +27,32 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('loading');
-    setErrorMessage('');
+    setStatus("loading");
+    setErrorMessage("");
 
     try {
       // In a real implementation, get reCAPTCHA token first
-      const recaptchaToken = 'dummy-token'; // TODO: Implement reCAPTCHA v3
+      const recaptchaToken = "dummy-token"; // TODO: Implement reCAPTCHA v3
 
       await publicApi.submitContact({
         ...formData,
         recaptchaToken,
       });
 
-      setStatus('success');
+      setStatus("success");
       setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        message: '',
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        message: "",
       });
     } catch (error: any) {
-      setStatus('error');
-      setErrorMessage(error.response?.data?.message || 'Failed to send message. Please try again.');
+      setStatus("error");
+      setErrorMessage(
+        error.response?.data?.message ||
+          "Failed to send message. Please try again.",
+      );
     }
   };
 
@@ -53,7 +60,10 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Name */}
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+        <label
+          htmlFor="name"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
           Full Name *
         </label>
         <input
@@ -70,7 +80,10 @@ export default function ContactForm() {
 
       {/* Email */}
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+        <label
+          htmlFor="email"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
           Email Address *
         </label>
         <input
@@ -87,7 +100,10 @@ export default function ContactForm() {
 
       {/* Phone */}
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+        <label
+          htmlFor="phone"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
           Phone Number
         </label>
         <input
@@ -103,7 +119,10 @@ export default function ContactForm() {
 
       {/* Company */}
       <div>
-        <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
+        <label
+          htmlFor="company"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
           Company Name
         </label>
         <input
@@ -119,7 +138,10 @@ export default function ContactForm() {
 
       {/* Message */}
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+        <label
+          htmlFor="message"
+          className="block text-sm font-medium text-gray-700 mb-2"
+        >
           Message *
         </label>
         <textarea
@@ -135,7 +157,7 @@ export default function ContactForm() {
       </div>
 
       {/* Status Messages */}
-      {status === 'success' && (
+      {status === "success" && (
         <div className="p-4 bg-green-50 border border-green-200 rounded-md">
           <p className="text-green-800">
             Thank you for your message! We'll get back to you soon.
@@ -143,7 +165,7 @@ export default function ContactForm() {
         </div>
       )}
 
-      {status === 'error' && (
+      {status === "error" && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-md">
           <p className="text-red-800">{errorMessage}</p>
         </div>
@@ -152,14 +174,15 @@ export default function ContactForm() {
       {/* Submit Button */}
       <button
         type="submit"
-        disabled={status === 'loading'}
+        disabled={status === "loading"}
         className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {status === 'loading' ? 'Sending...' : 'Send Message'}
+        {status === "loading" ? "Sending..." : "Send Message"}
       </button>
 
       <p className="text-sm text-gray-500 text-center">
-        This site is protected by reCAPTCHA and the Google Privacy Policy applies.
+        This site is protected by reCAPTCHA and the Google Privacy Policy
+        applies.
       </p>
     </form>
   );

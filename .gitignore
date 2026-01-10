@@ -9,3 +9,10 @@ dist/
 /node_modules
 /node_modules/.
 .env.*local
+/.cursor
+/.cursor
+/apps/admin/.turbo
+/.cursor/commands
+/node_modules
+/node_modules
+/packages/database/node_modules

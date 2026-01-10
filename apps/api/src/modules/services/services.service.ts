@@ -1,6 +1,10 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
-import { CreateServiceDto, UpdateServiceDto } from './dto/services.dto';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from "@nestjs/common";
+import { PrismaService } from "../../common/prisma.service";
+import { CreateServiceDto, UpdateServiceDto } from "./dto/services.dto";
 
 @Injectable()
 export class ServicesService {
@@ -8,8 +12,8 @@ export class ServicesService {
 
   async findAll(onlyPublished = true) {
     return this.prisma.service.findMany({
-      where: onlyPublished ? { status: 'PUBLISHED' } : undefined,
-      orderBy: { order: 'asc' },
+      where: onlyPublished ? { status: "PUBLISHED" } : undefined,
+      orderBy: { order: "asc" },
     });
   }
 
@@ -18,7 +22,7 @@ export class ServicesService {
       where: { slug },
       include: {
         projects: {
-          where: { status: 'PUBLISHED' },
+          where: { status: "PUBLISHED" },
           select: {
             id: true,
             title: true,
@@ -35,8 +39,8 @@ export class ServicesService {
       throw new NotFoundException(`Service with slug "${slug}" not found`);
     }
 
-    if (service.status !== 'PUBLISHED') {
-      throw new NotFoundException('Service not found');
+    if (service.status !== "PUBLISHED") {
+      throw new NotFoundException("Service not found");
     }
 
     return service;
@@ -66,7 +70,7 @@ export class ServicesService {
     });
 
     if (existing) {
-      throw new BadRequestException('Service with this slug already exists');
+      throw new BadRequestException("Service with this slug already exists");
     }
 
     return this.prisma.service.create({
@@ -75,7 +79,7 @@ export class ServicesService {
         title,
         slug,
         order: data.order || 0,
-        status: data.status || 'DRAFT',
+        status: data.status || "DRAFT",
       },
     });
   }
@@ -117,7 +121,7 @@ export class ServicesService {
 
     if (projectCount > 0) {
       throw new BadRequestException(
-        'Cannot delete service with associated projects. Remove projects first.',
+        "Cannot delete service with associated projects. Remove projects first.",
       );
     }
 
@@ -129,9 +133,9 @@ export class ServicesService {
   private generateSlug(title: string): string {
     return title
       .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '') // Remove special characters
-      .replace(/\s+/g, '-') // Replace spaces with hyphens
-      .replace(/-+/g, '-') // Remove multiple hyphens
+      .replace(/[^a-z0-9\s-]/g, "") // Remove special characters
+      .replace(/\s+/g, "-") // Replace spaces with hyphens
+      .replace(/-+/g, "-") // Remove multiple hyphens
       .trim();
   }
 }

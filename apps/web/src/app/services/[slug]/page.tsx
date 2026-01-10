@@ -1,9 +1,9 @@
-import { Metadata } from 'next';
-import Link from 'next/link';
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
-import { FaChevronLeft, FaCheck } from 'react-icons/fa';
-import { publicApi } from '../../../lib/api';
+import { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { FaChevronLeft, FaCheck } from "react-icons/fa";
+import { publicApi } from "../../../lib/api";
 
 interface ServiceDetailPageProps {
   params: {
@@ -11,7 +11,9 @@ interface ServiceDetailPageProps {
   };
 }
 
-export async function generateMetadata({ params }: ServiceDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ServiceDetailPageProps): Promise<Metadata> {
   try {
     const service = await publicApi.getServiceBySlug(params.slug);
     return {
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
     };
   } catch (error) {
     return {
-      title: 'Service Not Found',
+      title: "Service Not Found",
     };
   }
 }
@@ -46,7 +48,9 @@ async function getService(slug: string) {
   }
 }
 
-export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
+export default async function ServiceDetailPage({
+  params,
+}: ServiceDetailPageProps) {
   const service = await getService(params.slug);
 
   if (!service) {
@@ -63,7 +67,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               Home
             </Link>
             <span className="text-gray-400">/</span>
-            <Link href="/services" className="text-gray-600 hover:text-primary-600">
+            <Link
+              href="/services"
+              className="text-gray-600 hover:text-primary-600"
+            >
               Services
             </Link>
             <span className="text-gray-400">/</span>
@@ -132,16 +139,21 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
               {service.images && service.images.length > 0 && (
                 <div className="grid grid-cols-2 gap-4">
-                  {service.images.slice(0, 4).map((image: string, index: number) => (
-                    <div key={index} className="relative h-40 rounded-lg overflow-hidden">
-                      <Image
-                        src={image}
-                        alt={`${service.title} ${index + 1}`}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
+                  {service.images
+                    .slice(0, 4)
+                    .map((image: string, index: number) => (
+                      <div
+                        key={index}
+                        className="relative h-40 rounded-lg overflow-hidden"
+                      >
+                        <Image
+                          src={image}
+                          alt={`${service.title} ${index + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
                 </div>
               )}
             </div>
@@ -194,7 +206,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
             Contact us to discuss your requirements and how we can help
           </p>
-          <Link href="/contact" className="btn-primary bg-white text-primary-600 hover:bg-primary-50">
+          <Link
+            href="/contact"
+            className="btn-primary bg-white text-primary-600 hover:bg-primary-50"
+          >
             Get in Touch
           </Link>
         </div>

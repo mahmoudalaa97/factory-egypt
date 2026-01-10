@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { FaArrowRight } from 'react-icons/fa';
+import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa";
 
 interface Service {
   id: string;
@@ -40,11 +40,11 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
                     <span className="text-2xl">{service.icon}</span>
                   </div>
                 )}
-                
+
                 <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">
                   {service.title}
                 </h3>
-                
+
                 <p className="text-gray-600 line-clamp-3">
                   {service.description}
                 </p>

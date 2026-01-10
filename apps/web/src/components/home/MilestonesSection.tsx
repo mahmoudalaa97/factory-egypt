@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 interface Milestone {
   id: string;
@@ -12,7 +12,9 @@ interface MilestonesSectionProps {
   milestones: Milestone[];
 }
 
-export default function MilestonesSection({ milestones }: MilestonesSectionProps) {
+export default function MilestonesSection({
+  milestones,
+}: MilestonesSectionProps) {
   const sortedMilestones = [...milestones].sort((a, b) => b.year - a.year);
 
   return (
@@ -46,9 +48,7 @@ export default function MilestonesSection({ milestones }: MilestonesSectionProps
                           {milestone.title}
                         </h3>
                       </div>
-                      <p className="text-gray-600">
-                        {milestone.description}
-                      </p>
+                      <p className="text-gray-600">{milestone.description}</p>
                     </div>
                   </div>
                 </div>

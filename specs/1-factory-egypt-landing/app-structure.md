@@ -325,16 +325,16 @@ factory-egypt/
 
 ## Technology Stack Summary
 
-| Layer | Technology | Purpose |
-|-------|------------|---------|
-| **Frontend (Public)** | Next.js 14+ (App Router) | SEO-optimized public website |
-| **Frontend (Admin)** | Next.js 14+ (App Router) | Content management dashboard |
-| **Backend API** | NestJS | RESTful API for data management |
-| **Database** | PostgreSQL | Relational data storage |
-| **ORM** | Prisma | Database access and migrations |
-| **Styling** | Tailwind CSS | Utility-first CSS framework |
-| **Monorepo** | Turborepo + PNPM | Build orchestration and caching |
-| **Containerization** | Docker | Development and deployment |
+| Layer                 | Technology               | Purpose                         |
+| --------------------- | ------------------------ | ------------------------------- |
+| **Frontend (Public)** | Next.js 14+ (App Router) | SEO-optimized public website    |
+| **Frontend (Admin)**  | Next.js 14+ (App Router) | Content management dashboard    |
+| **Backend API**       | NestJS                   | RESTful API for data management |
+| **Database**          | PostgreSQL               | Relational data storage         |
+| **ORM**               | Prisma                   | Database access and migrations  |
+| **Styling**           | Tailwind CSS             | Utility-first CSS framework     |
+| **Monorepo**          | Turborepo + PNPM         | Build orchestration and caching |
+| **Containerization**  | Docker                   | Development and deployment      |
 
 ---
 
@@ -685,13 +685,13 @@ PORT_API=3001
 
 ## Port Assignments
 
-| Application | Development Port | Production Port | Domain |
-|------------|------------------|-----------------|--------|
-| Web (Public) | 3000 | 3000 | factoryegypt.com |
-| API (NestJS) | 3001 | 3001 | api.factoryegypt.com |
-| Admin Dashboard | 3002 | 3002 | admin.factoryegypt.com |
-| PostgreSQL | 5432 | 5432 | localhost (internal) |
-| Nginx | - | 80/443 | Reverse proxy |
+| Application     | Development Port | Production Port | Domain                 |
+| --------------- | ---------------- | --------------- | ---------------------- |
+| Web (Public)    | 3000             | 3000            | factoryegypt.com       |
+| API (NestJS)    | 3001             | 3001            | api.factoryegypt.com   |
+| Admin Dashboard | 3002             | 3002            | admin.factoryegypt.com |
+| PostgreSQL      | 5432             | 5432            | localhost (internal)   |
+| Nginx           | -                | 80/443          | Reverse proxy          |
 
 ---
 
@@ -746,47 +746,47 @@ External Services:
 module.exports = {
   apps: [
     {
-      name: 'factory-web',
-      cwd: './apps/web',
-      script: 'node_modules/next/dist/bin/next',
-      args: 'start',
+      name: "factory-web",
+      cwd: "./apps/web",
+      script: "node_modules/next/dist/bin/next",
+      args: "start",
       env: {
         PORT: 3000,
-        NODE_ENV: 'production'
+        NODE_ENV: "production",
       },
       instances: 1,
-      exec_mode: 'fork',
+      exec_mode: "fork",
       watch: false,
-      max_memory_restart: '500M'
+      max_memory_restart: "500M",
     },
     {
-      name: 'factory-admin',
-      cwd: './apps/admin',
-      script: 'node_modules/next/dist/bin/next',
-      args: 'start',
+      name: "factory-admin",
+      cwd: "./apps/admin",
+      script: "node_modules/next/dist/bin/next",
+      args: "start",
       env: {
         PORT: 3002,
-        NODE_ENV: 'production'
+        NODE_ENV: "production",
       },
       instances: 1,
-      exec_mode: 'fork',
+      exec_mode: "fork",
       watch: false,
-      max_memory_restart: '500M'
+      max_memory_restart: "500M",
     },
     {
-      name: 'factory-api',
-      cwd: './apps/api',
-      script: 'dist/main.js',
+      name: "factory-api",
+      cwd: "./apps/api",
+      script: "dist/main.js",
       env: {
         PORT: 3001,
-        NODE_ENV: 'production'
+        NODE_ENV: "production",
       },
       instances: 1,
-      exec_mode: 'fork',
+      exec_mode: "fork",
       watch: false,
-      max_memory_restart: '500M'
-    }
-  ]
+      max_memory_restart: "500M",
+    },
+  ],
 };
 ```
 
@@ -802,17 +802,17 @@ server {
     listen 80;
     listen 443 ssl http2;
     server_name factoryegypt.com www.factoryegypt.com;
-    
+
     ssl_certificate /etc/letsencrypt/live/factoryegypt.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/factoryegypt.com/privkey.pem;
-    
+
     # Static uploads
     location /uploads {
         alias /var/www/factory-egypt/uploads;
         expires 30d;
         add_header Cache-Control "public, immutable";
     }
-    
+
     # Next.js app
     location / {
         proxy_pass http://localhost:3000;
@@ -829,10 +829,10 @@ server {
     listen 80;
     listen 443 ssl http2;
     server_name admin.factoryegypt.com;
-    
+
     ssl_certificate /etc/letsencrypt/live/factoryegypt.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/factoryegypt.com/privkey.pem;
-    
+
     location / {
         proxy_pass http://localhost:3002;
         proxy_http_version 1.1;
@@ -848,12 +848,12 @@ server {
     listen 80;
     listen 443 ssl http2;
     server_name api.factoryegypt.com;
-    
+
     ssl_certificate /etc/letsencrypt/live/factoryegypt.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/factoryegypt.com/privkey.pem;
-    
+
     client_max_body_size 10M;
-    
+
     location / {
         proxy_pass http://localhost:3001;
         proxy_http_version 1.1;
@@ -945,22 +945,22 @@ echo "Deployment complete!"
 
 ## Estimated Hostinger VPS Costs (Monthly)
 
-| Service | Tier | Estimated Cost |
-|---------|------|----------------|
-| Hostinger VPS | KVM 2 (2GB RAM, 2 vCPU, 80GB SSD) | ~$8-12 |
-| Domain (if needed) | .com | ~$10/year |
-| **Total** | | **~$8-12/month** |
+| Service            | Tier                              | Estimated Cost   |
+| ------------------ | --------------------------------- | ---------------- |
+| Hostinger VPS      | KVM 2 (2GB RAM, 2 vCPU, 80GB SSD) | ~$8-12           |
+| Domain (if needed) | .com                              | ~$10/year        |
+| **Total**          |                                   | **~$8-12/month** |
 
-*Note: Significantly more cost-effective than managed platforms. Requires server management knowledge.*
+_Note: Significantly more cost-effective than managed platforms. Requires server management knowledge._
 
 ---
 
 ## Recommended VPS Specifications
 
-| Resource | Minimum | Recommended |
-|----------|---------|-------------|
-| RAM | 2GB | 4GB |
-| vCPU | 2 cores | 4 cores |
-| Storage | 40GB SSD | 80GB SSD |
-| Bandwidth | 2TB | 4TB |
-| OS | Ubuntu 22.04 LTS | Ubuntu 22.04 LTS |
+| Resource  | Minimum          | Recommended      |
+| --------- | ---------------- | ---------------- |
+| RAM       | 2GB              | 4GB              |
+| vCPU      | 2 cores          | 4 cores          |
+| Storage   | 40GB SSD         | 80GB SSD         |
+| Bandwidth | 2TB              | 4TB              |
+| OS        | Ubuntu 22.04 LTS | Ubuntu 22.04 LTS |

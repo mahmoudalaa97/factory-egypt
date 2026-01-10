@@ -1,9 +1,9 @@
-import { Metadata } from 'next';
-import Link from 'next/link';
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
-import { FaChevronLeft, FaCalendar, FaMapMarkerAlt } from 'react-icons/fa';
-import { publicApi } from '../../../lib/api';
+import { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { FaChevronLeft, FaCalendar, FaMapMarkerAlt } from "react-icons/fa";
+import { publicApi } from "../../../lib/api";
 
 interface ProjectDetailPageProps {
   params: {
@@ -11,7 +11,9 @@ interface ProjectDetailPageProps {
   };
 }
 
-export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProjectDetailPageProps): Promise<Metadata> {
   try {
     const project = await publicApi.getProjectBySlug(params.slug);
     return {
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
     };
   } catch (error) {
     return {
-      title: 'Project Not Found',
+      title: "Project Not Found",
     };
   }
 }
@@ -46,7 +48,9 @@ async function getProject(slug: string) {
   }
 }
 
-export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+export default async function ProjectDetailPage({
+  params,
+}: ProjectDetailPageProps) {
   const project = await getProject(params.slug);
 
   if (!project) {
@@ -63,7 +67,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               Home
             </Link>
             <span className="text-gray-400">/</span>
-            <Link href="/projects" className="text-gray-600 hover:text-primary-600">
+            <Link
+              href="/projects"
+              className="text-gray-600 hover:text-primary-600"
+            >
               Projects
             </Link>
             <span className="text-gray-400">/</span>
@@ -99,16 +106,21 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
               {project.images && project.images.length > 0 && (
                 <div className="grid grid-cols-2 gap-4">
-                  {project.images.slice(0, 4).map((image: string, index: number) => (
-                    <div key={index} className="relative h-40 rounded-lg overflow-hidden">
-                      <Image
-                        src={image}
-                        alt={`${project.title} ${index + 1}`}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
+                  {project.images
+                    .slice(0, 4)
+                    .map((image: string, index: number) => (
+                      <div
+                        key={index}
+                        className="relative h-40 rounded-lg overflow-hidden"
+                      >
+                        <Image
+                          src={image}
+                          alt={`${project.title} ${index + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
                 </div>
               )}
             </div>
@@ -188,7 +200,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
             Let's discuss how we can bring your vision to life
           </p>
-          <Link href="/contact" className="btn-primary bg-white text-primary-600 hover:bg-primary-50">
+          <Link
+            href="/contact"
+            className="btn-primary bg-white text-primary-600 hover:bg-primary-50"
+          >
             Start a Conversation
           </Link>
         </div>

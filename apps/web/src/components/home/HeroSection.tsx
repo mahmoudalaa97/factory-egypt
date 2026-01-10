@@ -1,21 +1,22 @@
-import Link from 'next/link';
-import { FaArrowRight } from 'react-icons/fa';
+import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa";
 
 export default function HeroSection() {
   return (
     <section className="relative bg-gradient-to-br from-primary-600 to-primary-800 text-white">
       <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-      
+
       <div className="relative container-custom section-padding">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
             Industrial Solutions & Engineering Excellence
           </h1>
-          
+
           <p className="text-xl sm:text-2xl text-primary-100 mb-8 animate-fade-in-up animation-delay-100">
-            Leading provider of innovative industrial solutions in Egypt since 2016
+            Leading provider of innovative industrial solutions in Egypt since
+            2016
           </p>
-          
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up animation-delay-200">
             <Link
               href="/services"
@@ -24,7 +25,7 @@ export default function HeroSection() {
               Explore Services
               <FaArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
-            
+
             <Link
               href="/contact"
               className="inline-flex items-center px-8 py-4 bg-primary-500 text-white font-semibold rounded-lg hover:bg-primary-400 transition-colors"
