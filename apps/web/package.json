@@ -13,7 +13,7 @@
     "@factory-egypt/types": "workspace:*",
     "@factory-egypt/ui": "workspace:*",
     "@factory-egypt/utils": "workspace:*",
-    "next": "^14.2.21",
+    "next": "^15.5.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "axios": "^1.7.9",
